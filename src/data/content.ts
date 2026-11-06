@@ -35,12 +35,13 @@ export const menuLinks = [
 /* ---------- Proyectos ---------- */
 export type Category = "web" | "ia" | "cuantica" | "hackaton";
 
-export const categories: { id: Category | "todos"; label: string }[] = [
-  { id: "todos", label: "Todos" },
-  { id: "ia", label: "IA" },
-  { id: "web", label: "Web" },
-  { id: "hackaton", label: "Hackatons" },
-  { id: "cuantica", label: "Cuántica" },
+/** Cómo se agrupan en /proyectos. */
+export type Group = "cliente" | "hackaton" | "personal";
+
+export const groups: { id: Group; title: string; sub: string }[] = [
+  { id: "cliente", title: "Sitios para clientes", sub: "Negocios reales, en producción. Casi todos con FourG Solutions." },
+  { id: "hackaton", title: "Hackatons", sub: "Hechos en 24 a 48 horas, con equipo." },
+  { id: "personal", title: "Experimentos y código abierto", sub: "Cosas que hago para aprender cómo funcionan por dentro." },
 ];
 
 export type Status = "produccion" | "hackaton" | "experimento";
@@ -55,28 +56,119 @@ export type Project = {
   /** También es la URL del caso: /proyectos/<id> */
   id: string;
   art: ArtKey;
-  /** Captura opcional en /public (ej. "/proyectos/mi-app.png"). Si no hay, se usa la ilustración. */
+  /** Captura en /public (ej. "/proyectos/mi-app.webp"). Si no hay, se usa la ilustración. */
   image?: string;
   title: string;
   /** Una o dos frases: qué es y para quién. */
   description: string;
-  /** Lo que hace, sacado del README del repo. */
+  /** Lo que hace, sacado del repo. */
   highlights: string[];
   tags: string[];
   category: Category;
+  group: Group;
   status?: Status;
   /** Premio o reconocimiento, si lo hubo. */
   award?: string;
   /** Dónde nació (hackaton, cliente…). */
   context?: string;
   year: string;
-  /** Los que tienen featured salen primero y en el inicio. */
+  /** Los destacados salen arriba en /proyectos y en el inicio. */
   featured?: boolean;
   accent: "violet" | "rose" | "pink";
+  /** demo = sitio en vivo; code = repositorio. */
   links: { demo?: string; code?: string };
 };
 
+const FOURG = "Con FourG Solutions";
+
 export const projects: Project[] = [
+  /* ----- Destacados ----- */
+  {
+    id: "certitradicion",
+    image: "/proyectos/certitradicion.webp",
+    art: "diamond",
+    title: "Certitradición",
+    description:
+      "Plataforma para comprar el Certificado de Tradición y Libertad en línea: pagas, un robot lo saca del portal oficial y te llega al correo en minutos.",
+    highlights: [
+      "Robot en Node que genera el certificado en el portal de la Superintendencia de Notariado con un navegador remoto, descarga el PDF y lo envía.",
+      "Valida la matrícula antes de cobrar y recibe el pago con Wompi.",
+      "Tres planes, seguimiento del pedido, panel de administración y CRM.",
+      "Guías y páginas pensadas para SEO sobre cómo leer el certificado.",
+    ],
+    tags: ["Next.js 16", "Node", "Browserless", "Wompi", "Docker"],
+    category: "web",
+    group: "cliente",
+    status: "produccion",
+    context: FOURG,
+    year: "2026",
+    featured: true,
+    accent: "violet",
+    links: { demo: "https://certitradicion.com", code: gh("certificados-tradicion-web") },
+  },
+  {
+    id: "fourg-inmersivo",
+    image: "/proyectos/fourg-inmersivo.webp",
+    art: "diamond",
+    title: "FourG Solutions inmersivo",
+    description: "El sitio de FourG Solutions convertido en una experiencia por escenas, con estética Art Déco negra y dorada.",
+    highlights: [
+      "Entrada cinematográfica con audio y un personaje guía, Voltio.",
+      "Capítulos de servicios, método y contacto, con una galería horizontal de diez sitios reales de la agencia.",
+      "Escena de portafolio armada con cinco videos generados con IA (Vertex) y animaciones que siguen el puntero.",
+    ],
+    tags: ["Next.js", "React", "CSS", "Video con IA", "Animación"],
+    category: "web",
+    group: "cliente",
+    status: "produccion",
+    context: FOURG,
+    year: "2026",
+    featured: true,
+    accent: "rose",
+    links: { demo: "https://fourgsolutions-immersive-site-iota.vercel.app", code: gh("fourgsolutions-immersive-site") },
+  },
+  {
+    id: "pokeworld-flight",
+    image: "/proyectos/pokeworld-flight.webp",
+    art: "cube",
+    title: "Pokéworld Flight",
+    description:
+      "Landing de vuelo 3D: el scroll mueve una cámara real por un mundo hecho en código, sin videos ni imágenes.",
+    highlights: [
+      "La cámara recorre una spline (CatmullRom) y el scroll solo controla el tiempo, con suavizado.",
+      "Toda la geometría se genera en código: Poké Ball, islas low-poly y anillos luminosos.",
+      "Textos por escena que aparecen según el avance y barra de progreso lateral.",
+      "Respeta prefers-reduced-motion. Es la base de mi librería de efectos web.",
+    ],
+    tags: ["Three.js", "WebGL", "JavaScript", "Scroll 3D"],
+    category: "web",
+    group: "personal",
+    status: "experimento",
+    year: "2026",
+    featured: true,
+    accent: "pink",
+    links: { demo: "https://pokeworld-flight.vercel.app" },
+  },
+  {
+    id: "tecnologia-r",
+    art: "laptop",
+    title: "Tecnología R",
+    description: "Tienda en línea de una tienda de tecnología gamer en Medellín: catálogo, búsqueda y ficha de cada producto.",
+    highlights: [
+      "Catálogo por categorías (gaming, audio, tecnología) con buscador y detalle de producto.",
+      "Productos en Supabase y un flujo para cargarlos desde Excel: un script en Python procesa las imágenes y otro los sube.",
+      "Mapa de la tienda con Leaflet, modo oscuro y animaciones al hacer scroll.",
+    ],
+    tags: ["React", "Vite", "TypeScript", "Tailwind", "Supabase", "Leaflet"],
+    category: "web",
+    group: "cliente",
+    status: "produccion",
+    context: "Proyecto para cliente",
+    year: "2026",
+    featured: true,
+    accent: "violet",
+    links: { demo: "https://tecnologia-r.vercel.app", code: gh("Tecnologia-R") },
+  },
   {
     id: "pokemonad",
     image: "/proyectos/pokemonad.webp",
@@ -92,6 +184,7 @@ export const projects: Project[] = [
     ],
     tags: ["React Three Fiber", "Three.js", "Solidity", "Monad", "viem", "Supabase"],
     category: "hackaton",
+    group: "hackaton",
     status: "hackaton",
     award: "2.º puesto · Monad Blitz",
     context: "Hackaton Monad Blitz, 17 de octubre de 2026",
@@ -100,6 +193,154 @@ export const projects: Project[] = [
     accent: "rose",
     links: { code: gh("pokemonad") },
   },
+  {
+    id: "laboratorio-grover",
+    image: "/proyectos/laboratorio-grover.webp",
+    art: "grover",
+    title: "Laboratorio Grover",
+    description:
+      "Web para celular que funciona como una vista en vivo del IBM Quantum Composer para entender el algoritmo de Grover paso a paso.",
+    highlights: [
+      "Circuitos de 2 o 3 qubits y Grover con 1 a 3 iteraciones.",
+      "Q-sphere, esfera de Bloch, disco de fase, statevector y medición con ruido.",
+      "Recorrido guiado: Inicio, Superposición, Oráculo, Difusión y Medir.",
+      "Un solo index.html, sin dependencias ni build. Lo usé en mi charla de computación cuántica.",
+    ],
+    tags: ["JavaScript", "Computación cuántica", "IBM Quantum", "HTML/CSS"],
+    category: "cuantica",
+    group: "personal",
+    status: "experimento",
+    year: "2026",
+    featured: true,
+    accent: "pink",
+    links: { code: gh("laboratorio-grover") },
+  },
+
+  /* ----- Clientes ----- */
+  {
+    id: "gestiones-electricas",
+    image: "/proyectos/gestiones-electricas.webp",
+    art: "bolt",
+    title: "Gestiones Eléctricas",
+    description: "Sitio de una firma de ingeniería eléctrica con sedes en Barranquilla, Medellín y Bogotá.",
+    highlights: [
+      "Sitio estático con scroll 3D hecho con Three.js y GSAP, sin build.",
+      "Blog técnico, brochure y páginas de servicios: solar, eficiencia, transmisión y alta tensión.",
+      "Preparado para buscadores y para IA: sitemap, llms.txt y auditoría GEO.",
+    ],
+    tags: ["HTML/CSS", "JavaScript", "Three.js", "GSAP", "SEO"],
+    category: "web",
+    group: "cliente",
+    status: "produccion",
+    context: FOURG,
+    year: "2026",
+    accent: "violet",
+    links: { demo: "https://gestioneselectricas.com", code: gh("gestiones-electricas") },
+  },
+  {
+    id: "actas-gestiones-electricas",
+    image: "/proyectos/actas-gestiones-electricas.webp",
+    art: "bolt",
+    title: "Actas técnicas",
+    description:
+      "Formulario digital de actas técnicas y panel de trazabilidad para Gestiones Eléctricas. Los técnicos lo llenan en campo desde el celular.",
+    highlights: [
+      "Formulario mobile-first con GPS y minimapa, firma, checklist, fotos y PDF generado en el navegador.",
+      "Panel administrativo con login, historial, descarga de actas y gestión de usuarios.",
+      "Funciones serverless en Vercel con Vercel Blob, y una evolución con Express + Postgres para VPS.",
+    ],
+    tags: ["JavaScript", "Vercel Functions", "Vercel Blob", "Express", "Postgres"],
+    category: "web",
+    group: "cliente",
+    status: "produccion",
+    context: FOURG,
+    year: "2026",
+    accent: "violet",
+    links: { demo: "https://actas.gestioneselectricas.com", code: gh("gestiones-electricas-actas") },
+  },
+  {
+    id: "innova-social",
+    image: "/proyectos/innova-social.webp",
+    art: "leaf",
+    title: "Innova Social 5.0",
+    description:
+      "Sitio y postulación de la convocatoria de Triple A e Inngenios para emprendimientos con impacto socioambiental en el Atlántico.",
+    highlights: [
+      "Formulario de postulación que guarda todo en Supabase, con correos automáticos.",
+      "Panel para editar fotos, momentos, etapas y resultados sin tocar código.",
+      "Casos reales, cursos y analítica propia sin cookies.",
+    ],
+    tags: ["HTML/CSS", "JavaScript", "Supabase", "Vercel Functions"],
+    category: "web",
+    group: "cliente",
+    status: "produccion",
+    context: "Proyecto para cliente",
+    year: "2026",
+    accent: "rose",
+    links: { demo: "https://convocatoria.innovasocial.co", code: gh("innova") },
+  },
+  {
+    id: "indubienes",
+    image: "/proyectos/indubienes.webp",
+    art: "compass",
+    title: "Indubienes",
+    description: "Sitio de una inmobiliaria en Medellín para buscar propiedades en venta y arriendo.",
+    highlights: [
+      "Buscador con filtros y ficha de cada propiedad con galería.",
+      "Propiedades leídas en vivo desde la API de WASI, el CRM inmobiliario del cliente.",
+      "Blog, contacto y páginas legales de tratamiento de datos.",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind", "API WASI"],
+    category: "web",
+    group: "cliente",
+    status: "produccion",
+    context: FOURG,
+    year: "2026",
+    accent: "violet",
+    links: { demo: "https://indubienes.com", code: gh("indubienes-site") },
+  },
+  {
+    id: "adios-vellos",
+    image: "/proyectos/adios-vellos.webp",
+    art: "diamond",
+    title: "Adiós Vellos",
+    description: "Sitio de un centro de depilación láser con sedes en Cúcuta, Ibagué y Barranquilla.",
+    highlights: [
+      "Una página por sede, con su información y agendamiento por WhatsApp.",
+      "Animaciones con GSAP y Motion.",
+      "SEO local: checklist y auditoría GEO para aparecer en búsquedas por ciudad.",
+    ],
+    tags: ["Next.js", "GSAP", "Motion", "SEO local"],
+    category: "web",
+    group: "cliente",
+    status: "produccion",
+    context: FOURG,
+    year: "2026",
+    accent: "pink",
+    links: { demo: "https://adiosvellos-web-beta.vercel.app", code: gh("adiosvellos-web") },
+  },
+  {
+    id: "barbas-y-bigotes",
+    image: "/proyectos/barbas-y-bigotes.webp",
+    art: "scissors",
+    title: "Barbas & Bigotes",
+    description: "Sitio público y panel de gestión para una barbería en Barranquilla.",
+    highlights: [
+      "Next.js 16 con App Router y React 19.",
+      "Supabase con Postgres, autenticación y Row Level Security.",
+      "Animaciones con GSAP y Motion, escena 3D con React Three Fiber y notificaciones push.",
+    ],
+    tags: ["Next.js 16", "Supabase", "GSAP", "Three.js", "PWA"],
+    category: "web",
+    group: "cliente",
+    status: "produccion",
+    context: FOURG,
+    year: "2026",
+    accent: "pink",
+    links: { demo: "https://barbasybigotes.com", code: gh("barbas-y-bigotes") },
+  },
+
+  /* ----- Hackatons ----- */
   {
     id: "vitalis",
     art: "pulse",
@@ -114,11 +355,11 @@ export const projects: Project[] = [
     ],
     tags: ["Next.js 16", "React 19", "TypeScript", "OpenAI", "Zod", "Tailwind v4"],
     category: "ia",
+    group: "hackaton",
     status: "hackaton",
     award: "Ganadora · Techcaribe Show 2026",
     context: "Competencia en vivo con el equipo de Cooweb",
     year: "2026",
-    featured: true,
     accent: "violet",
     links: { code: "https://github.com/Cooweb-co/dvvsalome-battletechcaribe3" },
   },
@@ -136,55 +377,34 @@ export const projects: Project[] = [
     ],
     tags: ["Python", "LangChain", "YOLOv8", "MediaPipe", "scikit-learn", "Chrome Extension"],
     category: "hackaton",
+    group: "hackaton",
     status: "hackaton",
     context: "Build with AI · Barranquilla",
     year: "2026",
-    featured: true,
     accent: "violet",
     links: { code: gh("hackaton-barranquia") },
   },
   {
-    id: "laboratorio-grover",
-    image: "/proyectos/laboratorio-grover.webp",
-    art: "grover",
-    title: "Laboratorio Grover",
-    description:
-      "Web para celular que funciona como una vista en vivo del IBM Quantum Composer para entender el algoritmo de Grover paso a paso.",
+    id: "agentstudio-actions",
+    art: "chat",
+    title: "AgentStudio Actions",
+    description: "Librería de componentes que un agente de IA renderiza para ejecutar acciones reales dentro del chat.",
     highlights: [
-      "Circuitos de 2 o 3 qubits y Grover con 1 a 3 iteraciones.",
-      "Q-sphere, esfera de Bloch, disco de fase, statevector y medición con ruido.",
-      "Recorrido guiado: Inicio, Superposición, Oráculo, Difusión y Medir.",
-      "Un solo index.html, sin dependencias ni build. Lo usé en mi charla de computación cuántica.",
+      "Tarjetas de acción y confirmación: rollback de despliegues y escalamiento de incidentes.",
+      "MCPComposer: descubre herramientas MCP y arma flujos con varias de ellas.",
+      "Constructor de flujos de automatización paso a paso.",
     ],
-    tags: ["JavaScript", "Computación cuántica", "IBM Quantum", "HTML/CSS"],
-    category: "cuantica",
-    status: "experimento",
+    tags: ["React", "TypeScript", "Generative UI", "MCP"],
+    category: "hackaton",
+    group: "hackaton",
+    status: "hackaton",
+    context: "Generative UI Hackathon · mayo 2026",
     year: "2026",
-    featured: true,
     accent: "pink",
-    links: { code: gh("laboratorio-grover") },
+    links: { code: gh("agentstudio-actions") },
   },
-  {
-    id: "actas-gestiones-electricas",
-    image: "/proyectos/actas-gestiones-electricas.webp",
-    art: "bolt",
-    title: "Actas técnicas",
-    description:
-      "Formulario digital de actas técnicas y panel de trazabilidad para Gestiones Eléctricas SAS. Los técnicos lo llenan en campo desde el celular.",
-    highlights: [
-      "Formulario mobile-first con GPS y minimapa, firma, checklist, fotos y PDF generado en el navegador.",
-      "Panel administrativo con login, historial, descarga de actas y gestión de usuarios.",
-      "Funciones serverless en Vercel con Vercel Blob, y una evolución con Express + Postgres para VPS.",
-    ],
-    tags: ["JavaScript", "Vercel Functions", "Vercel Blob", "Express", "Postgres"],
-    category: "web",
-    status: "produccion",
-    context: "Proyecto para cliente",
-    year: "2026",
-    featured: true,
-    accent: "violet",
-    links: { demo: "https://actas.gestioneselectricas.com", code: gh("gestiones-electricas-actas") },
-  },
+
+  /* ----- Experimentos ----- */
   {
     id: "quark-tasks",
     image: "/proyectos/quark-tasks.webp",
@@ -198,64 +418,11 @@ export const projects: Project[] = [
     ],
     tags: ["React", "Radix UI", "Recharts", "Framer Motion"],
     category: "ia",
+    group: "personal",
     status: "experimento",
     year: "2026",
-    featured: true,
     accent: "violet",
     links: { code: gh("quarkTasks") },
-  },
-  {
-    id: "barbas-y-bigotes",
-    image: "/proyectos/barbas-y-bigotes.webp",
-    art: "scissors",
-    title: "Barbas & Bigotes",
-    description: "Sitio público y panel de gestión para una barbería en Barranquilla.",
-    highlights: [
-      "Next.js 16 con App Router y React 19.",
-      "Supabase con Postgres, autenticación y Row Level Security.",
-      "Animaciones con GSAP y Motion, escena 3D con React Three Fiber y notificaciones push.",
-    ],
-    tags: ["Next.js 16", "Supabase", "GSAP", "Three.js", "PWA"],
-    category: "web",
-    context: "Proyecto para cliente",
-    year: "2026",
-    accent: "pink",
-    links: { code: gh("barbas-y-bigotes") },
-  },
-  {
-    id: "fourg-inmersivo",
-    image: "/proyectos/fourg-inmersivo.webp",
-    art: "diamond",
-    title: "FourG Solutions inmersivo",
-    description: "Renovación del sitio de FourG Solutions como una experiencia por escenas, con estética Art Déco negra y dorada.",
-    highlights: [
-      "Entrada cinematográfica con audio y un personaje guía (Voltio).",
-      "Capítulos de servicios, método y contacto, con galería horizontal de diez sitios reales.",
-      "Escena de portafolio con cinco videos generados con IA y animaciones que siguen el puntero.",
-    ],
-    tags: ["React", "CSS", "Video con IA", "Animación"],
-    category: "web",
-    context: "Proyecto para cliente",
-    year: "2026",
-    accent: "rose",
-    links: { code: gh("fourgsolutions-immersive-site") },
-  },
-  {
-    id: "alyra",
-    image: "/proyectos/alyra.webp",
-    art: "leaf",
-    title: "Alyra",
-    description: "Blog comunitario sobre reciclaje con Guardianes de Colombia, un juego educativo sobre nuestros ecosistemas.",
-    highlights: [
-      "6 regiones de Colombia y 19 especies con datos curiosos reales.",
-      "8 minijuegos distintos: atrapar, emparejar, secuencias, reflejos, ritmo y más.",
-      "La salud de cada especie sube solo si ganas los minijuegos.",
-    ],
-    tags: ["JavaScript", "HTML/CSS", "PHP", "MySQL"],
-    category: "web",
-    year: "2026",
-    accent: "rose",
-    links: { code: gh("alyra") },
   },
   {
     id: "argos",
@@ -270,10 +437,29 @@ export const projects: Project[] = [
     ],
     tags: ["Python", "OpenCV", "MediaPipe", "Visión por computador"],
     category: "ia",
+    group: "personal",
     status: "experimento",
     year: "2026",
     accent: "rose",
     links: { code: gh("ARGOS") },
+  },
+  {
+    id: "alyra",
+    image: "/proyectos/alyra.webp",
+    art: "leaf",
+    title: "Alyra",
+    description: "Blog comunitario sobre reciclaje con Guardianes de Colombia, un juego educativo sobre nuestros ecosistemas.",
+    highlights: [
+      "6 regiones de Colombia y 19 especies con datos curiosos reales.",
+      "8 minijuegos distintos: atrapar, emparejar, secuencias, reflejos, ritmo y más.",
+      "La salud de cada especie sube solo si ganas los minijuegos.",
+    ],
+    tags: ["JavaScript", "HTML/CSS", "PHP", "MySQL"],
+    category: "web",
+    group: "personal",
+    year: "2026",
+    accent: "rose",
+    links: { code: gh("alyra") },
   },
   {
     id: "taller-de-los-suenos",
@@ -287,6 +473,7 @@ export const projects: Project[] = [
     ],
     tags: ["Next.js", "Supabase", "Postgres", "Vercel"],
     category: "web",
+    group: "personal",
     year: "2026",
     accent: "violet",
     links: { code: gh("tallersue-os") },
@@ -303,41 +490,24 @@ export const projects: Project[] = [
     ],
     tags: ["React", "Vite", "TypeScript", "Gemini", "Meshy", "Supabase"],
     category: "ia",
+    group: "personal",
     status: "experimento",
     year: "2026",
     accent: "pink",
     links: { code: gh("AvataresImagen") },
   },
-  {
-    id: "agentstudio-actions",
-    art: "chat",
-    title: "AgentStudio Actions",
-    description: "Librería de componentes que un agente de IA renderiza para ejecutar acciones reales dentro del chat.",
-    highlights: [
-      "Tarjetas de acción y confirmación: rollback de despliegues y escalamiento de incidentes.",
-      "MCPComposer: descubre herramientas MCP y arma flujos con varias de ellas.",
-      "Constructor de flujos de automatización paso a paso.",
-    ],
-    tags: ["React", "TypeScript", "Generative UI", "MCP"],
-    category: "hackaton",
-    status: "hackaton",
-    context: "Generative UI Hackathon · mayo 2026",
-    year: "2026",
-    accent: "pink",
-    links: { code: gh("agentstudio-actions") },
-  },
 ];
 
 export const projectsIntro = {
   id: "proyectos",
-  badge: "El código está en GitHub",
-  sub: "Hackatons, trabajos para clientes y experimentos que se me salieron de las manos.",
+  badge: "Demo en vivo o código en GitHub",
+  sub: "Sitios para clientes, hackatons y experimentos. Cada uno tiene su demo o su repositorio.",
 };
 
 export const stats = [
   { value: String(projects.length), label: "proyectos" },
+  { value: String(projects.filter((p) => p.status === "produccion").length), label: "en producción" },
   { value: String(projects.filter((p) => p.award).length), label: "con premio" },
-  { value: "100%", label: "código abierto" },
 ];
 
 /* ---------- Sobre mí ---------- */
@@ -487,7 +657,7 @@ export const services = [
 ] as const;
 
 /** Repos que muestro como "hecho en público". */
-export const openSource = ["laboratorio-grover", "argos", "alyra"];
+export const openSource = ["certitradicion", "laboratorio-grover", "argos"];
 
 export const awards = [
   { place: "1.º", title: "Techcaribe Show 2026", text: "Vitalis · con Cooweb", href: "https://www.instagram.com/p/DcHyJ4xjJ84/" },

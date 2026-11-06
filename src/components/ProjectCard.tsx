@@ -28,14 +28,22 @@ export function ProjectMeta({ project }: { project: Project }) {
   );
 }
 
-export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
+export function ProjectCard({
+  project,
+  featured = false,
+  priority = false,
+}: {
+  project: Project;
+  featured?: boolean;
+  priority?: boolean;
+}) {
   const titleId = `${project.id}-title`;
   return (
     <article
       className={`pcard tilt pcard--${project.accent}${featured ? " pcard--featured" : ""}`}
       aria-labelledby={titleId}
     >
-      <ProjectThumb project={project} />
+      <ProjectThumb project={project} priority={priority} />
       <div className="pcard__body">
         <ProjectMeta project={project} />
         <h3 id={titleId}>
@@ -58,19 +66,31 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
           ))}
         </ul>
         <div className="pcard__links">
-          <span className="pcard__case" aria-hidden="true">
-            Ver proyecto <span>→</span>
-          </span>
           {project.links.demo && (
-            <a href={project.links.demo} target="_blank" rel="noopener" aria-label={`Abrir ${project.title} en vivo`}>
-              En vivo <span aria-hidden="true">↗</span>
+            <a
+              className="pbtn pbtn--demo"
+              href={project.links.demo}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Ver demo de ${project.title}`}
+            >
+              Ver demo <span aria-hidden="true">↗</span>
             </a>
           )}
           {project.links.code && (
-            <a href={project.links.code} target="_blank" rel="noopener" aria-label={`Código de ${project.title} en GitHub`}>
+            <a
+              className="pbtn"
+              href={project.links.code}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Código de ${project.title} en GitHub`}
+            >
               <GitHubIcon /> Código
             </a>
           )}
+          <span className="pcard__case" aria-hidden="true">
+            Detalles <span>→</span>
+          </span>
         </div>
       </div>
     </article>

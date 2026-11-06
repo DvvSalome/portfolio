@@ -1,57 +1,45 @@
-"use client";
-
-import { useMemo, useState } from "react";
-import { categories, projects, type Category } from "@/data/content";
+import { groups, projects } from "@/data/content";
 import { ProjectCard } from "./ProjectCard";
 
-type Filter = Category | "todos";
+const featured = projects.filter((p) => p.featured);
 
-/** Filtros por categoría + proyecto destacado + grilla. */
+const sections = [
+  { id: "destacados", title: "Destacados", sub: "Lo que más vale la pena ver.", list: featured, big: true },
+  ...groups.map((g) => ({
+    id: g.id === "cliente" ? "clientes" : g.id === "hackaton" ? "hackatons" : "experimentos",
+    title: g.title,
+    sub: g.sub,
+    list: projects.filter((p) => p.group === g.id && !p.featured),
+    big: false,
+  })),
+].filter((s) => s.list.length);
+
+/** Proyectos organizados por secciones, con índice para saltar. */
 export function ProjectGrid() {
-  const [filter, setFilter] = useState<Filter>("todos");
-
-  const featured = filter === "todos" ? projects.find((p) => p.featured) : undefined;
-  const list = useMemo(
-    () => projects.filter((p) => p !== featured && (filter === "todos" || p.category === filter)),
-    [filter, featured],
-  );
-
-  const counts = useMemo(() => {
-    const c: Record<string, number> = { todos: projects.length };
-    for (const p of projects) c[p.category] = (c[p.category] ?? 0) + 1;
-    return c;
-  }, []);
-
   return (
     <>
-      <div className="pfilters" role="group" aria-label="Filtrar proyectos por categoría">
-        {categories
-          .filter((c) => counts[c.id])
-          .map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              className="pfilter"
-              aria-pressed={filter === c.id}
-              onClick={() => setFilter(c.id)}
-            >
-              {c.label}
-              <span className="pfilter__count">{counts[c.id]}</span>
-            </button>
-          ))}
-      </div>
-      <h2 className="vh">Lista de proyectos</h2>
-      <p className="vh" aria-live="polite">
-        {(featured ? 1 : 0) + list.length} proyectos
-      </p>
-
-      {featured && <ProjectCard project={featured} featured />}
-
-      <div className="pgrid" key={filter}>
-        {list.map((p) => (
-          <ProjectCard key={p.id} project={p} />
+      <nav className="pjump" aria-label="Secciones de proyectos">
+        {sections.map((s) => (
+          <a key={s.id} href={`#${s.id}`} className="pfilter">
+            {s.title}
+            <span className="pfilter__count">{s.list.length}</span>
+          </a>
         ))}
-      </div>
+      </nav>
+
+      {sections.map((s) => (
+        <section key={s.id} id={s.id} className="psec" aria-labelledby={`${s.id}-title`}>
+          <header className="psec__head reveal">
+            <h2 id={`${s.id}-title`}>{s.title}</h2>
+            <p>{s.sub}</p>
+          </header>
+          <div className={s.big ? "pgrid pgrid--big" : "pgrid"}>
+            {s.list.map((p, i) => (
+              <ProjectCard key={p.id} project={p} featured={s.big} priority={s.big && i < 2} />
+            ))}
+          </div>
+        </section>
+      ))}
     </>
   );
 }
