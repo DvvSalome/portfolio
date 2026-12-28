@@ -55,3 +55,13 @@ Escribe los colores en OKLCH, tiñe los neutros hacia el acento y verifica contr
 - Detalles con fecha y lugar: "Grover en un computador de IBM, AI After Hours, Medellín, octubre de 2026".
 - Imperfección deliberada y coherente: una decisión rara pero sostenida en toda la página vale más que diez efectos.
 - Firma: quién lo hizo, cuándo se actualizó, cómo contactar.
+
+## Cuando quedó demasiado plano (esterilidad)
+
+Quitar señales no es diseñar. Si después de limpiar la página se ve correcta pero de nadie:
+1. **Busca la firma en el tema** (ver `direcciones.md`). En el portafolio de Salome fue Grover: la idea de su charla de cuántica convertida en ocho barras que se tocan.
+2. **Dale un momento comprometido al color:** una sección donde el color de marca ocupe la pantalla.
+3. **Cambia la forma de las secciones:** si dos seguidas son "título + lista", convierte una en otra cosa (dos columnas, una pieza grande con dos chicas, una franja de color).
+4. **Cierra distinto a como abriste:** si el hero es claro, el cierre puede ser oscuro.
+5. **Pon más material real a la vista:** capturas grandes, fotos con pie, enlaces a lo que existe.
+6. **Motion que responde:** una sola interacción bien hecha vale más que diez animaciones de scroll.

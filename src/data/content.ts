@@ -57,6 +57,7 @@ export const menuLinks = [
   { href: "/", label: "Inicio", hint: "Volver al principio." },
   { href: "/sobre-mi", label: "Sobre mí", hint: "Quién soy y qué me mueve." },
   { href: "/proyectos", label: "Proyectos", hint: "Lo que he construido." },
+  { href: "/mentorias", label: "Mentorías", hint: "Sesiones 1:1 y planes." },
   { href: "/trayectoria", label: "Trayectoria", hint: "Trabajo, aprendizaje y logros." },
   { href: "/contacto", label: "Contacto", hint: "Instagram, LinkedIn y GitHub." },
 ] as const;
@@ -652,10 +653,38 @@ export const career: {
   ],
 };
 
+/* ---------- Mentorías ---------- */
+/**
+ * Precios propuestos a partir de lo que cobran mentores parecidos (MentorCruise, Codementor,
+ * MentorHood y Superprof Colombia, diciembre de 2026). Están marcados para confirmar.
+ */
+export const mentoring = {
+  lede:
+    "Te acompaño a empezar en tecnología, a sacar adelante tu proyecto o a preparar tu primera hackatón. Perdí mis primeras hackatones y ahora las gano, así que sé qué cosas ayudan y cuáles no.",
+  pending: "precios y cupos",
+  offers: [
+    { name: "Primera llamada", length: "20 min", text: "Me cuentas qué buscas y vemos si te puedo ayudar.", price: "Sin costo" },
+    { name: "Sesión 1:1", length: "60 min", text: "Revisamos tu código, tu proyecto o tu ruta de aprendizaje, con tareas claras para la semana.", price: "140.000 COP o 40 USD" },
+    { name: "Plan de un mes", length: "4 sesiones", text: "Una sesión por semana y preguntas por chat entre una y otra.", price: "480.000 COP o 140 USD" },
+    { name: "Preparación para hackatón", length: "90 min, en equipo", text: "Idea, alcance, demo y pitch, con lo que me funcionó en Techcaribe Show y Monad Blitz.", price: "220.000 COP o 65 USD" },
+  ],
+  topics: [
+    { title: "Empezar en programación", text: "Qué aprender primero, cómo practicar y cómo armar tus primeros proyectos." },
+    { title: "React y Next.js en proyectos reales", text: "Del tutorial a un sitio en producción, como los que hago para clientes." },
+    { title: "Construir con agentes de IA", text: "Cómo dirigir agentes de código y revisar lo que hacen antes de publicarlo." },
+    { title: "Tu primera charla técnica", text: "Elegir el tema, explicarlo sin enredos y preparar la demo." },
+  ],
+  steps: [
+    "Me escribes por Instagram contándome qué quieres lograr.",
+    "Hacemos la primera llamada de 20 minutos y elegimos el formato.",
+    "Agendamos y te mando el link de la videollamada.",
+  ],
+};
+
 /* ---------- Contacto ---------- */
 export const contact = {
   title: "Contacto",
-  lede: "Para un proyecto, una charla o un puesto, escríbeme. Por Instagram respondo más rápido.",
+  lede: "Para un proyecto, una charla, una mentoría o un puesto, escríbeme. Por Instagram respondo más rápido.",
 };
 
 /* ---------- Inicio ---------- */

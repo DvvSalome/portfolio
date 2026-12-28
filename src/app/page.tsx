@@ -3,9 +3,10 @@ import Link from "next/link";
 import { ContactBand } from "@/components/blocks/ContactBand";
 import { Grover } from "@/components/blocks/Grover";
 import { Hackathons, Jobs, ProjectIndex, TalkGrid } from "@/components/blocks/Lists";
+import { BookLine, OfferList } from "@/components/blocks/Mentoring";
 import { Pending } from "@/components/blocks/Pending";
 import { Photo } from "@/components/blocks/Photo";
-import { hero, links, projects } from "@/data/content";
+import { hero, links, mentoring, projects } from "@/data/content";
 
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 const lead = byId("certitradicion");
@@ -110,6 +111,20 @@ export default function Home() {
             </p>
           </div>
           <Grover />
+        </div>
+      </section>
+
+      <section className="block mentor" aria-labelledby="mentorias">
+        <div className="mentor__head">
+          <h2 id="mentorias">Mentorías</h2>
+          <p className="block__lede">{mentoring.lede}</p>
+        </div>
+        <div className="mentor__body">
+          <OfferList />
+          <BookLine />
+          <p className="block__more">
+            <Link href="/mentorias">Temas y cómo funciona</Link>
+          </p>
         </div>
       </section>
 
