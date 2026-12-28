@@ -531,8 +531,8 @@ p { text-wrap: pretty; }
   .hero2__badge { padding: 9px 12px; }
   .hero2__badge b { font-size: 13.5px; }
   .hero2__badge span { font-size: 11.5px; }
-  .hero2__badge--0 { left: -34px; }
-  .hero2__badge--1 { right: -34px; }
+  .hero2__badge--0 { left: -34px; bottom: -22px; }
+  .hero2__badge--1 { right: -34px; top: -18px; }
   .hero2__social { margin-left: 0; }
   .proof__list li { padding: 22px 20px; }
   .subpage { padding-top: 110px; }
