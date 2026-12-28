@@ -1,26 +1,22 @@
 import { ContactCTA } from "@/components/ContactCTA";
-import { OpenSource, ProfileBlock, Recognition, Services } from "@/components/home/HomeBlocks";
-import { TechMarquee } from "@/components/home/HomeSections";
+import { OpenSource, Recognition, Services } from "@/components/home/HomeBlocks";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { Masthead } from "@/components/Masthead";
 import { PageChrome } from "@/components/PageChrome";
-import { site } from "@/data/content";
+import { Experience, Process, Proof, Talks } from "@/components/v2/HomeV2";
 
 export default function Home() {
   return (
     <main id="contenido">
-      <div className="pagewrap" id="inicio">
-        <div className="page">
-          <Masthead />
-        </div>
-        <small className="made-in" aria-hidden="true">
-          © {site.year}. Hecho en {site.city}.
-        </small>
+      <div className="pagewrap pagewrap--hero2" id="inicio">
+        <Masthead />
       </div>
       <div className="home" id="explora">
-        <TechMarquee />
-        <ProfileBlock />
+        <Proof />
         <SelectedWork />
+        <Experience />
+        <Process />
+        <Talks />
         <Services />
         <OpenSource />
         <Recognition />

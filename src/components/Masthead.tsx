@@ -1,63 +1,76 @@
-import { links, stack } from "@/data/content";
-import { Avatar } from "./Avatar";
-import { Btn } from "./Btn";
-import { InstagramIcon, LinkedInIcon } from "./icons";
+import Link from "next/link";
+import { hero, links } from "@/data/content";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./icons";
+import { LocalTime } from "./v2/LocalTime";
+import { Pending } from "./v2/Pending";
+import { Portrait } from "./v2/Portrait";
 
-const SCROLL_WORD = "Desliza";
-
-/** Hero a pantalla: texto a la izquierda, personaje a la derecha sobre la franja rayada. */
+/** Hero: presentación a la izquierda y foto a la derecha, con datos verificables. */
 export function Masthead() {
   return (
-    <header className="masthead">
-      <div className="avatar-bg">
-        <div className="fx-layer" data-speed="0.12" aria-hidden="true">
-          <div className="bar" />
-        </div>
-        <div className="fx-layer fx-layer--avatar" data-speed="0.32">
-          <Avatar />
-        </div>
-      </div>
-
-      <div className="page-header__inr section fx-layer" data-speed="0.22" data-fade-out>
-        <div className="page-header__content">
+    <header className="hero2">
+      <div className="hero2__bar" aria-hidden="true" />
+      <div className="hero2__inner">
+        <div className="hero2__text">
           <p className="page-header__eyebrow">
             <span className="pulse" aria-hidden="true" />
-            Software developer · Medellín
+            {hero.eyebrow}
           </p>
-          <h1 className="page-header__title t-outline">
-            Hola, me
-            <br />
-            llamo <b>Salome</b>
+          <h1 className="hero2__title">
+            {hero.title}
             <span className="dot">.</span>
           </h1>
-          <p className="page-header__lede t-outline">
-            Construyo productos web en <b>Urpe AI Lab</b> y me meto con ciberseguridad y computación cuántica.
-          </p>
-          <ul className="page-header__stack" aria-label="Stack principal">
-            {stack.map((s) => (
-              <li key={s}>{s}</li>
+          <p className="hero2__lede">{hero.lede}</p>
+
+          <ul className="hero2__now" aria-label="Dónde trabajo hoy">
+            {hero.now.map((n) => (
+              <li key={n.org}>
+                <span className="hero2__nowdot" aria-hidden="true" />
+                {n.label} en <b>{n.org}</b>
+                <Pending what={n.pending} />
+              </li>
             ))}
           </ul>
-          <div className="page-header__actions">
-            <span data-magnetic className="magnet">
-              <Btn href="/proyectos" label="Ver proyectos" />
+
+          <div className="hero2__actions">
+            <Link className="dbtn dbtn--primary" href="/proyectos">
+              Ver proyectos <span aria-hidden="true">→</span>
+            </Link>
+            <Link className="dbtn" href="/contacto">
+              Hablemos
+            </Link>
+            <span className="hero2__social">
+              <a className="hero2__icon" href={links.github} target="_blank" rel="noopener" aria-label="GitHub">
+                <GitHubIcon />
+              </a>
+              <a className="hero2__icon" href={links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
+                <LinkedInIcon />
+              </a>
+              <a className="hero2__icon" href={links.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+                <InstagramIcon />
+              </a>
             </span>
-            <a className="icon-link" href={links.instagram} target="_blank" rel="noopener" aria-label="Instagram">
-              <InstagramIcon />
-            </a>
-            <a className="icon-link" href={links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
-              <LinkedInIcon />
-            </a>
           </div>
-          <a className="page-header__scroll" href="#explora" aria-label="Desliza hasta explora">
-            <span className="word" aria-hidden="true">
-              {[...SCROLL_WORD].map((ch, i) => (
-                <span key={i} style={{ animationDelay: `${(2.0725 + i * 0.0725).toFixed(4)}s` }}>
-                  {ch}
-                </span>
-              ))}
+
+          <p className="hero2__meta">
+            <span>Medellín, Colombia</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              <LocalTime /> hora local
             </span>
-          </a>
+          </p>
+        </div>
+
+        <div className="hero2__media">
+          <Portrait priority />
+          <ul className="hero2__badges" aria-label="Destacados">
+            {hero.badges.map((b, i) => (
+              <li key={b.v} className={`hero2__badge hero2__badge--${i}`}>
+                <b>{b.k}</b>
+                <span>{b.v}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </header>

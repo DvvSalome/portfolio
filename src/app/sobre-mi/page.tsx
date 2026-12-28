@@ -6,7 +6,7 @@ import { site } from "@/data/content";
 
 export const metadata: Metadata = {
   title: `Sobre mí · ${site.name}`,
-  description: "Quién es Salome: developer desde los 15, curiosa, metida en cuántica, ciberseguridad e IA.",
+  description: "Quién es Salome Arboleda: software developer en Medellín, speaker y ganadora de hackatons. Web, IA, cuántica y ciberseguridad.",
 };
 
 export default function SobreMi() {

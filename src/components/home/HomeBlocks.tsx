@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { awards, events, intro, openSource, profileCard, projects, services } from "@/data/content";
+import { awards, events, openSource, projects, services } from "@/data/content";
 import { GitHubIcon } from "../icons";
 
 const icons = {
@@ -19,65 +18,6 @@ const icons = {
     </>
   ),
 };
-
-/** Intro corta + ficha tipo JSON (como la tarjeta de perfil de otros portafolios). */
-export function ProfileBlock() {
-  return (
-    <section className="hsec" aria-labelledby="intro-title">
-      <div className="hsec__inner intro">
-        <div className="intro__text reveal">
-          <p className="hhead__path">{intro.label}</p>
-          <h2 className="hhead__title" id="intro-title">
-            {intro.title}
-          </h2>
-          <p>{intro.text}</p>
-          <div className="intro__btns">
-            <Link className="dbtn dbtn--primary" href="/proyectos">
-              Ver proyectos <span aria-hidden="true">→</span>
-            </Link>
-            <a className="dbtn" href="https://github.com/DvvSalome" target="_blank" rel="noopener">
-              <GitHubIcon /> GitHub
-            </a>
-          </div>
-        </div>
-        <div className="reveal fx-layer" data-parallax="0.06">
-          <div className="term pjson">
-            <div className="win__bar" aria-hidden="true">
-              <span className="win__dots">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="win__title">salome.json</span>
-            </div>
-            <dl className="pjson__body">
-              <span className="pjson__brace" aria-hidden="true">
-                {"{"}
-              </span>
-              {profileCard.map(([k, v], i) => (
-                <div key={k} className="pjson__row">
-                  <dt>
-                    <span aria-hidden="true">&quot;</span>
-                    {k}
-                    <span aria-hidden="true">&quot;:</span>
-                  </dt>
-                  <dd>
-                    <span aria-hidden="true">&quot;</span>
-                    {v}
-                    <span aria-hidden="true">&quot;{i < profileCard.length - 1 ? "," : ""}</span>
-                  </dd>
-                </div>
-              ))}
-              <span className="pjson__brace" aria-hidden="true">
-                {"}"}
-              </span>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /** "Qué hago": tres columnas de servicios con herramientas. */
 export function Services() {

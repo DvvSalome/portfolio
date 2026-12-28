@@ -7,8 +7,6 @@ export const ogSize = { width: 1200, height: 630 };
 const fontPath = (w: number) =>
   join(process.cwd(), "node_modules/@fontsource/bitter/files", `bitter-latin-${w}-normal.woff`);
 
-const MOON = "M44 10a26 26 0 1 0 22 38A21 21 0 0 1 44 10Z";
-
 /** Tarjeta para redes (Open Graph) con la paleta del inicio. */
 export async function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
   const [regular, bold] = await Promise.all([readFile(fontPath(400)), readFile(fontPath(700))]);
@@ -36,10 +34,26 @@ export async function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; ti
           </defs>
           <rect width="520" height="150" fill="url(#st)" />
         </svg>
-        <svg width="120" height="120" viewBox="0 0 76 76" style={{ position: "absolute", right: 90, top: 70 }}>
-          <path d={MOON} fill="#f6c4dc" transform="translate(-5 5)" />
-          <path d={MOON} fill="none" stroke="#8a1fd6" strokeWidth="4" strokeLinejoin="round" />
-        </svg>
+        <div
+          style={{
+            position: "absolute",
+            right: 90,
+            top: 70,
+            width: 110,
+            height: 110,
+            borderRadius: 26,
+            background: "#8a1fd6",
+            boxShadow: "-10px 10px 0 #f6c4dc",
+            color: "#ffffff",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 48,
+            fontWeight: 700,
+          }}
+        >
+          SA
+        </div>
         <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: "#8a1fd6", fontWeight: 700, textTransform: "uppercase" }}>
           {eyebrow}
         </div>

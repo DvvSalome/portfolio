@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { links, menuLinks } from "@/data/content";
 import { InstagramIcon, LinkedInIcon } from "./icons";
 
-const MOON = "M44 10a26 26 0 1 0 22 38A21 21 0 0 1 44 10Z";
 const BUBBLE =
   "M17.5 5C10 5 4.5 9.6 4.5 15.4c0 3.3 1.8 6.2 4.6 8.1L8 30l6.8-3.6c.9.2 1.8.3 2.7.3 7.5 0 13-4.6 13-11.3S25 5 17.5 5Z";
 
@@ -31,16 +30,10 @@ export function SiteNav() {
   return (
     <header>
       <div className="mainnav">
-        <Link className="logo" href="/" aria-label="Volver al inicio">
-          <svg viewBox="0 0 76 76" aria-hidden="true">
-            <g data-shade>
-              <path d={MOON} className="f" transform="translate(-5 5)" />
-            </g>
-            <path d={MOON} className="s" />
-            <circle cx="26" cy="40" r="4" className="s s-thin" />
-            <circle cx="36" cy="54" r="2.5" className="s s-thin" />
-            <circle cx="24" cy="25" r="2" className="fl" />
-          </svg>
+        <Link className="logo logo--mono" href="/" aria-label="Salome Arboleda, volver al inicio">
+          <span className="logo__mark" aria-hidden="true">
+            SA
+          </span>
         </Link>
         <div className="menu-link">
           <button

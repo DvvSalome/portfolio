@@ -11,9 +11,40 @@ export const stack = ["JS/TS", "React", "Next.js", "Node"];
 export const site = {
   name: "Salome Arboleda",
   description:
-    "Software developer en Urpe AI Lab, en Medellín. Web, IA, ciberseguridad y computación cuántica.",
+    "Software developer en Medellín. Construyo productos web y con IA para empresas y clientes reales, y doy charlas de computación cuántica e IA.",
   year: "MMXXVI",
   city: "Medellín",
+};
+
+/**
+ * Tu foto del inicio y de "Sobre mí".
+ * Para ponerla: guarda la imagen en /public/foto/ (vertical, idealmente 4:5, mínimo 1000 px de alto)
+ * y escribe aquí la ruta, por ejemplo "/foto/salome.webp". Mientras sea null se muestra un marco de espera.
+ */
+export const portrait: { src: string | null; alt: string } = {
+  src: null,
+  alt: "Foto de Salome Arboleda",
+};
+
+/**
+ * Datos que faltan por confirmar. Mientras CONFIRMAR_VISIBLE sea true, se marcan en la página
+ * con una etiqueta "confirmar" para revisarlos. Antes de publicar, se corrigen y se pone en false.
+ */
+export const CONFIRMAR_VISIBLE = true;
+
+/* ---------- Inicio: hero ---------- */
+export const hero = {
+  eyebrow: "Software developer · Medellín, Colombia",
+  title: "Salome Arboleda",
+  lede: "Construyo productos web y con IA que llegan a producción: sitios y apps para clientes reales, herramientas internas y experiencias 3D.",
+  now: [
+    { label: "Software developer", org: "Paystand", pending: "cargo y desde cuándo" },
+    { label: "Developer", org: "Urpe AI Lab" },
+  ] as { label: string; org: string; pending?: string }[],
+  badges: [
+    { k: "1.º", v: "Techcaribe Show 2026" },
+    { k: "Speaker", v: "DevFest Cartagena 2026" },
+  ],
 };
 
 export const links = {
@@ -512,76 +543,150 @@ export const stats = [
 
 /* ---------- Sobre mí ---------- */
 export const about = {
-  title: "Curiosa desde siempre.",
+  title: "Developer, speaker y muy curiosa.",
   paragraphs: [
-    "Soy developer en Urpe AI Lab, en Medellín. Hago frontend, APIs y productos con IA.",
-    "Por fuera del trabajo estudio ciberseguridad y computación cuántica, y me meto a cuanta hackaton puedo.",
+    "Soy software developer en Medellín. Trabajo en Paystand y en Urpe AI Lab, y construyo sitios y apps para negocios reales, casi siempre con FourG Solutions.",
+    "Empecé a programar a los 10 años haciendo animaciones en Roblox para mi canal de YouTube. Hoy me muevo entre frontend, APIs, IA y experiencias 3D, y estudio ciberseguridad y computación cuántica.",
+    "Participo en hackatons (gané Techcaribe Show 2026 y quedé de 2.ª en Monad Blitz) y doy charlas para explicar temas difíciles de forma simple.",
   ],
-  offline: "Fuera del computador: parches con mis amigos, cine y hacer reír a la gente.",
 };
 
-/** Charlas: solo el texto y el link a la última. */
+/** Charlas: texto corto + link a la última (se usa en "Sobre mí"). */
 export const talks = {
-  text: "También doy charlas. He hablado de computación cuántica: cómo corrí Grover en un computador de IBM y qué tiene que ver Bitcoin con todo eso.",
+  text: "Doy charlas sobre computación cuántica, IA y cómo empezar en tecnología. En 2026 hablé en DevFest Cartagena, AI After Hours y la Universidad de Medellín.",
   // Cambia este link cuando tengas el video o el post de tu charla más reciente.
   last: { label: "Ver la última", href: "https://www.instagram.com/p/DeAhS9-FcK5/" },
 };
 
+/** Lista de charlas (inicio y trayectoria). */
+export const talkList: { date: string; event: string; place: string; title: string; pending?: string }[] = [
+  {
+    date: "30 nov 2026",
+    event: "Panel en Barranquilla",
+    place: "Barranquilla",
+    title: "Panelista invitada",
+    pending: "nombre del evento y tema",
+  },
+  {
+    date: "29 oct 2026",
+    event: "Movilidad Social · Students For Liberty",
+    place: "Universidad de Medellín",
+    title: "No esperé permiso",
+  },
+  {
+    date: "28 oct 2026",
+    event: "DevFest Cartagena",
+    place: "Cartagena",
+    title: "Speaker",
+    pending: "título de la charla",
+  },
+  {
+    date: "22 oct 2026",
+    event: "AI After Hours · Visible Builders",
+    place: "Medellín",
+    title: "Mi primer algoritmo cuántico: Grover en un computador de IBM",
+  },
+];
+
+/** Cómo trabajo (reemplaza la ficha salome.json del inicio). */
+export const process = [
+  {
+    n: "01",
+    title: "Entiendo el problema",
+    text: "Antes de escribir código defino qué se necesita, para quién y cómo sabremos que funciona.",
+  },
+  {
+    n: "02",
+    title: "Construyo con agentes de IA",
+    text: "Dirijo agentes de código para avanzar rápido, con un plan claro de qué tocar y qué no.",
+  },
+  {
+    n: "03",
+    title: "Reviso y pruebo",
+    text: "Leo cada cambio, lo pruebo en el navegador y reviso seguridad: permisos, datos y secretos.",
+  },
+  {
+    n: "04",
+    title: "Lo llevo a producción",
+    text: "Despliego, mido y sigo mejorando. La mayoría de mis proyectos están en uso por clientes reales.",
+  },
+];
+
 export const traits = [
-  { icon: "search", title: "Curiosa", text: "Si funciona, quiero saber por qué. Si no funciona, también." },
-  { icon: "flag", title: "Terca con los retos", text: "Si me dicen que está difícil, ya me convencieron." },
-  { icon: "spark", title: "Todo terreno", text: "Web, IA, seguridad, qubits. Me meto en todo." },
-  { icon: "mic", title: "Explico fácil", text: "Si no lo puedo explicar sencillo, es que todavía no lo entendí." },
+  { icon: "search", title: "Curiosa", text: "Si algo funciona, quiero entender por qué. Así aprendí cuántica y seguridad." },
+  { icon: "flag", title: "Constante", text: "Perdí mis primeras hackatons. Seguí yendo y ahora las gano." },
+  { icon: "spark", title: "Versátil", text: "Web, IA, 3D, pagos y seguridad. Elijo la herramienta según el problema." },
+  { icon: "mic", title: "Explico fácil", text: "Doy charlas para que los temas difíciles se entiendan sin enredos." },
 ] as const;
 
 export const interests = [
-  { icon: "quantum", title: "Computación cuántica", text: "Corrí Grover en un computador cuántico de IBM. Todavía no lo supero." },
-  { icon: "shield", title: "Ciberseguridad", text: "Aprendo cómo se rompen las cosas para que no se rompan." },
-  { icon: "spark", title: "IA", text: "Mi día a día en Urpe AI Lab." },
-  { icon: "code", title: "Web", text: "Lo de siempre: TypeScript, React, Next.js y Node." },
+  { icon: "quantum", title: "Computación cuántica", text: "Corrí el algoritmo de Grover en un computador cuántico de IBM y lo convertí en charla y app." },
+  { icon: "shield", title: "Ciberseguridad", text: "Aprendo cómo se rompen los sistemas para construirlos más seguros." },
+  { icon: "spark", title: "IA", text: "Asistentes, flujos con LLMs y visión por computador que resuelven algo concreto." },
+  { icon: "code", title: "Web", text: "TypeScript, React, Next.js y Node, del diseño al despliegue." },
 ] as const;
 
 /** Herramientas que uso, sacadas de mis proyectos. */
 export const toolbox = [
   { group: "Frontend", items: ["TypeScript", "React", "Next.js", "Tailwind", "GSAP", "Three.js"] },
   { group: "Backend y datos", items: ["Node.js", "Express", "Supabase", "Postgres", "Python"] },
-  { group: "IA", items: ["OpenAI", "Gemini", "LangChain", "YOLOv8", "MediaPipe"] },
+  { group: "IA", items: ["OpenAI", "Gemini", "LangChain", "YOLOv8", "MediaPipe", "Agentes de código"] },
   { group: "Cuántica y web3", items: ["IBM Quantum", "Qiskit", "Solidity", "Monad"] },
   { group: "Herramientas", items: ["Git", "GitHub", "Vercel", "Chrome Extensions"] },
 ];
 
-export const funFacts = [
-  "Empecé a programar haciendo animaciones en Roblox para YouTube.",
-  "Mi primer vuelo fue para ir a una hackaton.",
-  "En el viaje a Techcaribe corrí mis primeros 5K. No sé cómo.",
-  "Gané y perdí una hackaton al mismo tiempo. Larga historia.",
-];
-
 /* ---------- Trayectoria ---------- */
+export type Job = {
+  period: string;
+  role: string;
+  org: string;
+  text: string;
+  skills: string[];
+  pending?: string;
+};
+
 export const career: {
   intro: string;
-  jobs: { period: string; role: string; org: string; text: string; skills: string[] }[];
+  jobs: Job[];
   learning: { title: string; text: string }[];
   awards: { title: string; text: string; href?: string }[];
 } = {
-  intro: "Dónde trabajo, qué estoy aprendiendo y un par de premios.",
+  intro: "Dónde trabajo, qué he construido, dónde he hablado y lo que estoy aprendiendo.",
   jobs: [
     {
       period: "Hoy",
       role: "Software Developer",
+      org: "Paystand",
+      text: "Desarrollo en el equipo de Paystand, empresa de pagos B2B de Estados Unidos: automatizaciones, herramientas internas con IA y mejoras web.",
+      skills: ["TypeScript", "Supabase", "Google Apps Script", "Agentes de IA"],
+      pending: "cargo exacto, fecha de inicio y cómo describirlo",
+    },
+    {
+      period: "2026 – hoy",
+      role: "Developer",
       org: "Urpe AI Lab",
-      text: "Construyo productos con IA de punta a punta: interfaces, APIs y despliegue.",
-      skills: ["TypeScript", "React", "Next.js", "Node.js", "IA"],
+      text: "Construyo productos con IA de punta a punta: interfaces, APIs y despliegue. Participé en URPEVERSE, la oficina virtual 2D del laboratorio.",
+      skills: ["TypeScript", "React", "Next.js", "Node.js", "Supabase"],
+      pending: "fechas y tu parte en URPEVERSE",
+    },
+    {
+      period: "2024 – hoy",
+      role: "Desarrolladora web",
+      org: "FourG Solutions y clientes propios",
+      text: "Sitios y apps en producción para negocios en Colombia: Certitradición, Gestiones Eléctricas, Indubienes, Barbas & Bigotes, Tecnología R y más.",
+      skills: ["Next.js", "Supabase", "Three.js", "GSAP", "SEO"],
+      pending: "fechas y tu relación con FourG Solutions",
     },
   ],
   learning: [
     { title: "Ciberseguridad", text: "Cómo se rompen los sistemas para poder protegerlos." },
     { title: "Computación cuántica", text: "Algoritmos cuánticos y su impacto en la criptografía." },
+    { title: "Machine learning", text: "Redes neuronales y modelos en el navegador, aplicados a proyectos." },
   ],
   awards: [
     {
       title: "Ganadora en Techcaribe Show 2026",
-      text: "Competencia en vivo con el equipo de Cooweb.",
+      text: "Con Vitalis, un asistente de triaje médico con IA, junto al equipo de Cooweb.",
       href: "https://www.instagram.com/p/DcHyJ4xjJ84/",
     },
     {
@@ -595,7 +700,7 @@ export const career: {
 /* ---------- Contacto ---------- */
 export const contact = {
   title: "Hablemos.",
-  lede: "¿Un proyecto, una charla o una idea rara? Escríbeme, que no muerdo.",
+  lede: "¿Tienes un proyecto, una charla o un reto técnico? Escríbeme y te respondo pronto.",
   reasons: ["Un proyecto", "Una charla", "Un reto"],
 };
 
@@ -617,23 +722,6 @@ export const events = [
 ];
 
 
-
-/* ---------- Inicio v7 (estructura inspirada en otros portafolios) ---------- */
-export const intro = {
-  label: "en corto",
-  title: "Hago productos web y con IA.",
-  text: "Trabajo en Urpe AI Lab. Me muevo entre frontend, APIs e IA, y me meto con ciberseguridad y computación cuántica.",
-};
-
-/** Ficha tipo "perfil" (como un archivo JSON). */
-export const profileCard: [string, string][] = [
-  ["rol", "Software developer"],
-  ["empresa", "Urpe AI Lab"],
-  ["enfoque", "Web + IA"],
-  ["stack", "TypeScript · React · Next.js · Node"],
-  ["estudiando", "Ciberseguridad · Cuántica"],
-  ["base", "Medellín, Colombia"],
-];
 
 export const services = [
   {

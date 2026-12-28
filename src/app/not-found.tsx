@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Avatar } from "@/components/Avatar";
+import { Portrait } from "@/components/v2/Portrait";
 import { PageChrome } from "@/components/PageChrome";
 
 export default function NotFound() {
@@ -7,16 +7,16 @@ export default function NotFound() {
     <main id="contenido" className="subpage lost">
       <div className="lost__inner">
         <div className="lost__avatar">
-          <Avatar />
+          <Portrait />
         </div>
         <div className="lost__text">
           <p className="about__eyebrow">
             <span className="pulse" aria-hidden="true" />
             Error 404
           </p>
-          <h1 className="about__title">Me perdí.</h1>
+          <h1 className="about__title">Página no encontrada.</h1>
           <p className="subhead__lede">
-            Esta página no existe (todavía). Sacude el mouse sobre mí si quieres verme mareada, o vuelve al inicio.
+            Esta página no existe o cambió de lugar. Vuelve al inicio o mira mis proyectos.
           </p>
           <div className="dcta__btns lost__btns">
             <Link className="dbtn dbtn--primary" href="/">

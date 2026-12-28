@@ -2,7 +2,7 @@
   "name": "salome-portfolio",
   "version": "0.1.0",
   "private": true,
-  "description": "Portafolio de Salome Arboleda: personaje line-art interactivo, charlas y hackatons.",
+  "description": "Portafolio de Salome Arboleda: proyectos, experiencia, charlas y hackatons.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

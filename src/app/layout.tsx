@@ -12,6 +12,7 @@ import "@fontsource/bitter/400.css";
 import "@fontsource/bitter/700.css";
 import "@fontsource-variable/inter";
 import "./globals.css";
+import "./v2.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

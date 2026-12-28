@@ -1,36 +1,9 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import hackaton from "@/assets/sobre-mi/hackaton-barranquilla.webp";
-import luna from "@/assets/sobre-mi/luna.webp";
-import selfie from "@/assets/sobre-mi/selfie.webp";
 import Link from "next/link";
-import { about, funFacts, interests, links, talks, toolbox, traits } from "@/data/content";
-import { InstagramIcon } from "./icons";
-
-type Photo = { src: StaticImageData; alt: string; caption: string; className: string; speed: string };
-
-const photos: Photo[] = [
-  {
-    src: hackaton,
-    alt: "Salome programando con el portátil sobre las piernas en la hackaton Build with AI de Barranquilla, con camiseta morada del evento.",
-    caption: "Build with AI · Barranquilla",
-    className: "polaroid--main",
-    speed: "0.06",
-  },
-  {
-    src: luna,
-    alt: "Salome sentada en un sofá blanco debajo de una lámpara grande con forma de luna.",
-    caption: "Bajo mi luna",
-    className: "polaroid--moon",
-    speed: "0.16",
-  },
-  {
-    src: selfie,
-    alt: "Selfie de Salome en el espejo con gorra negra y buzo blanco.",
-    caption: "@dvvsalom3",
-    className: "polaroid--selfie",
-    speed: "0.26",
-  },
-];
+import { about, interests, links, talks, toolbox, traits } from "@/data/content";
+import { LinkedInIcon } from "./icons";
+import { Portrait } from "./v2/Portrait";
 
 const icons: Record<(typeof interests)[number]["icon"] | (typeof traits)[number]["icon"], React.ReactNode> = {
   quantum: (
@@ -74,14 +47,17 @@ export function About() {
     <section className="about about--page" id="sobre-mi" aria-labelledby="sobre-mi-title">
       <div className="about__inner">
         <div className="about__grid">
-          <div className="collage reveal">
-            <div className="collage__bar" aria-hidden="true" />
-            {photos.map((p) => (
-              <figure key={p.caption} className={`polaroid ${p.className}`} data-parallax={p.speed}>
-                <Image src={p.src} alt={p.alt} placeholder="blur" sizes="(max-width: 900px) 70vw, 360px" />
-                <figcaption>{p.caption}</figcaption>
-              </figure>
-            ))}
+          <div className="aphotos reveal">
+            <Portrait sizes="(max-width: 900px) 80vw, 460px" />
+            <figure className="aphotos__event">
+              <Image
+                src={hackaton}
+                alt="Salome programando con el portátil en la hackaton Build with AI de Barranquilla."
+                placeholder="blur"
+                sizes="(max-width: 900px) 50vw, 240px"
+              />
+              <figcaption>Build with AI · Barranquilla</figcaption>
+            </figure>
           </div>
 
           <div className="about__text reveal">
@@ -106,19 +82,18 @@ export function About() {
                 </a>
               </div>
             </div>
-            <p className="about__offline">{about.offline}</p>
             <div className="about__btns">
               <Link className="dbtn dbtn--primary" href="/proyectos">
                 Ver mis proyectos <span aria-hidden="true">→</span>
               </Link>
-              <a className="dbtn" href={links.instagram} target="_blank" rel="noopener">
-                <InstagramIcon /> Más fotos en Instagram
+              <a className="dbtn" href={links.linkedin} target="_blank" rel="noopener">
+                <LinkedInIcon /> LinkedIn
               </a>
             </div>
           </div>
         </div>
 
-        <h2 className="about__sub reveal">Así soy</h2>
+        <h2 className="about__sub reveal">Cómo trabajo</h2>
         <ul className="traits">
           {traits.map((t, i) => (
             <li key={t.title} className="trait tilt reveal">
@@ -134,7 +109,7 @@ export function About() {
           ))}
         </ul>
 
-        <h2 className="about__sub reveal">En qué ando metida</h2>
+        <h2 className="about__sub reveal">Áreas en las que trabajo</h2>
         <ul className="interests">
           {interests.map((it) => (
             <li key={it.title} className="interest tilt reveal">
@@ -147,10 +122,10 @@ export function About() {
           ))}
         </ul>
 
-        <div className="about__duo">
+        <div className="about__duo about__duo--single">
           <section className="toolbox reveal" aria-labelledby="toolbox-title">
             <h2 className="about__sub about__sub--left" id="toolbox-title">
-              Mi caja de herramientas
+              Herramientas
             </h2>
             <dl>
               {toolbox.map((g) => (
@@ -168,16 +143,6 @@ export function About() {
             </dl>
           </section>
 
-          <section className="facts reveal" aria-labelledby="facts-title">
-            <h2 className="about__sub about__sub--left" id="facts-title">
-              Datos curiosos
-            </h2>
-            <ul>
-              {funFacts.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-          </section>
         </div>
       </div>
     </section>

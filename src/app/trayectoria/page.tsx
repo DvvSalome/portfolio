@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ContactCTA } from "@/components/ContactCTA";
 import { PageChrome } from "@/components/PageChrome";
-import { career, site } from "@/data/content";
+import { Pending } from "@/components/v2/Pending";
+import { career, site, talkList } from "@/data/content";
 
 export const metadata: Metadata = {
   title: `Trayectoria · ${site.name}`,
@@ -42,12 +43,32 @@ export default function Trayectoria() {
                         <li key={s}>{s}</li>
                       ))}
                     </ul>
+                    <Pending what={j.pending} />
                   </div>
                 </li>
               ))}
             </ul>
           </section>
 
+          <section className="cblock reveal" aria-labelledby="talks-title">
+            <h2 className="cblock__title" id="talks-title">
+              Charlas
+            </h2>
+            <ul className="tlist">
+              {talkList.map((t) => (
+                <li key={t.event} className="tlist__item">
+                  <span className="tlist__date">{t.date}</span>
+                  <div>
+                    <h3>{t.title}</h3>
+                    <p>
+                      {t.event} · {t.place}
+                    </p>
+                    <Pending what={t.pending} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <div className="cgrid">
             <section className="cblock reveal" aria-labelledby="learn-title">

@@ -1,6 +1,6 @@
 # salome-portfolio
 
-Portafolio de Salome Arboleda. Un hero con personaje line-art que sigue el cursor y una sección de proyectos, todo hecho en código con Next.js y TypeScript.
+Portafolio de Salome Arboleda: hero con foto, cifras, proyectos, experiencia, cómo trabajo y charlas. Hecho con Next.js y TypeScript.
 
 ## Correrlo
 
@@ -23,16 +23,14 @@ src/
     globals.css       # tokens de color, layout y animaciones
     icon.svg          # favicon
   components/
-    Avatar.tsx        # personaje en capas de SVG (client)
-    Masthead.tsx      # hero: texto + avatar sobre la franja rayada
+    v2/               # foto (Portrait), hora local, etiqueta "confirmar" y secciones del inicio
+    Masthead.tsx      # hero: texto + foto
     SiteNav.tsx       # logo, menú a pantalla completa y "Contrátame" (client)
     Projects.tsx      # DotHeader y filas ilustración | texto
     illustrations.tsx # las 5 ilustraciones de las filas
     Reveal.tsx        # aparición al hacer scroll (client)
     ShadeMotion.tsx   # el relleno de color se corre al lado contrario del cursor
     SvgDefs.tsx       # patrones, clip paths y formas compartidas
-  hooks/
-    useAvatarMotion.ts  # parallax 3D de la cabeza y detector de "mareo"
   data/
     content.ts        # textos, links, charlas y hackatons
 ```
@@ -56,20 +54,14 @@ axe-core: 0 violaciones. Fuentes servidas desde el propio sitio (`@fontsource`),
 - **Trayectoria:** `career` (experiencia, charlas, aprendiendo, logros). **Contacto:** `contact` y `links`.
 - **Textos y links:** `src/data/content.ts`. Cada proyecto lleva descripción, tu rol, resultado, tecnologías y links de demo/código (borra el que no tengas). Para agregar un proyecto, suma un objeto a `projects` y elige una `art` de `illustrations.tsx`.
 - **Colores:** variables al inicio de `src/app/globals.css` (`--bg`, `--line`, `--fill`, `--text`, `--subtext`).
-- **Personaje:** `src/components/Avatar.tsx`. Cada capa es un `<svg>` aparte; las formas grandes (pelo, cara, torso) viven en `SvgDefs.tsx` y se reutilizan con `<use>`.
-
-## Interacciones del personaje
-
-- La cabeza gira en 3D y los rasgos se mueven por capas según el cursor.
-- Parpadea y respira solo.
-- Clic o Enter: se baja las gafas y sonríe.
-- Si sacudes el mouse de lado a lado, se marea.
-- Con `prefers-reduced-motion` todo el movimiento se apaga.
+- **Foto:** guarda tu foto en `public/foto/` (vertical 4:5) y pon la ruta en `portrait.src` de `src/data/content.ts`. Mientras sea `null` se ve un marco de espera.
+- **Datos por confirmar:** los campos `pending` muestran una etiqueta "confirmar". Cuando todo esté revisado, pon `CONFIRMAR_VISIBLE = false`.
+- **Estilos del rediseño:** `src/app/v2.css`.
 
 ## Extras
 
 - **Buscador:** `⌘K` / `Ctrl+K` (o el botón "Buscar" del pie) para saltar a páginas, proyectos y redes.
 - **Vista previa al compartir:** imágenes Open Graph generadas en `src/app/opengraph-image.tsx` y una por proyecto.
 - **SEO:** `sitemap.xml` y `robots.txt` automáticos. Si usas dominio propio, define `NEXT_PUBLIC_SITE_URL`.
-- **404:** `src/app/not-found.tsx`, con el personaje.
+- **404:** `src/app/not-found.tsx`, con tu foto.
 - **Analítica:** Vercel Analytics (solo se carga en Vercel; actívala en el dashboard del proyecto).
