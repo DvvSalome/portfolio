@@ -9,18 +9,21 @@ import { Portrait } from "./v2/Portrait";
 export function Masthead() {
   return (
     <header className="hero2">
-      <div className="hero2__bar" aria-hidden="true" />
-      <div className="hero2__inner">
+            <div className="hero2__inner">
         <div className="hero2__text">
-          <p className="page-header__eyebrow">
+          <p className="eyebrow">
             <span className="pulse" aria-hidden="true" />
             {hero.eyebrow}
           </p>
           <h1 className="hero2__title">
-            {hero.title}
-            <span className="dot">.</span>
+            Salome
+            <br />
+            <span className="hero2__last">Arboleda</span>
           </h1>
-          <p className="hero2__lede">{hero.lede}</p>
+          <p className="hero2__lede">
+            {hero.lede[0]} <em>{hero.lede[1]}</em>
+            {hero.lede[2]}
+          </p>
 
           <ul className="hero2__now" aria-label="Dónde trabajo hoy">
             {hero.now.map((n) => (

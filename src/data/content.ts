@@ -36,7 +36,7 @@ export const CONFIRMAR_VISIBLE = true;
 export const hero = {
   eyebrow: "Software developer · Medellín, Colombia",
   title: "Salome Arboleda",
-  lede: "Construyo productos web y con IA que llegan a producción: sitios y apps para clientes reales, herramientas internas y experiencias 3D.",
+  lede: ["Construyo productos web y con IA que", "llegan a producción", ": sitios y apps para clientes reales, herramientas internas y experiencias 3D."] as const,
   now: [
     { label: "Software developer", org: "Paystand", pending: "cargo y desde cuándo" },
     { label: "Developer", org: "Urpe AI Lab" },

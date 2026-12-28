@@ -2,7 +2,7 @@
   "name": "salome-portfolio",
   "version": "0.1.0",
   "private": true,
-  "description": "Portafolio de Salome Arboleda: proyectos, experiencia, charlas y hackatons.",
+  "description": "Portafolio de Salome Arboleda: proyectos, experiencia, charlas y hackatons (tema oscuro).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +11,9 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@fontsource/bitter": "^5.3.0",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@vercel/analytics": "^1.6.1",
     "next": "^16.4.3",
     "react": "^19.3.1",

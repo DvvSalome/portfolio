@@ -20,8 +20,7 @@ export async function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; ti
           flexDirection: "column",
           justifyContent: "center",
           padding: "70px 90px",
-          background: "#fcf7fb",
-          border: "20px solid #ffffff",
+          background: "radial-gradient(900px 500px at 75% -10%, rgba(139,92,246,0.55), transparent 70%), #09080d",
           fontFamily: "Bitter",
           position: "relative",
         }}
@@ -29,7 +28,7 @@ export async function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; ti
         <svg width="520" height="150" viewBox="0 0 520 150" style={{ position: "absolute", right: 0, bottom: 0 }}>
           <defs>
             <pattern id="st" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="4" height="11" fill="#f6c4dc" />
+              <rect width="4" height="11" fill="rgba(180,124,255,0.18)" />
             </pattern>
           </defs>
           <rect width="520" height="150" fill="url(#st)" />
@@ -42,9 +41,9 @@ export async function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; ti
             width: 110,
             height: 110,
             borderRadius: 26,
-            background: "#8a1fd6",
-            boxShadow: "-10px 10px 0 #f6c4dc",
-            color: "#ffffff",
+            background: "linear-gradient(120deg, #c084fc, #f472b6, #fb923c)",
+            boxShadow: "0 20px 60px rgba(244,114,182,0.5)",
+            color: "#0b0a10",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -54,14 +53,14 @@ export async function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; ti
         >
           SA
         </div>
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: "#8a1fd6", fontWeight: 700, textTransform: "uppercase" }}>
+        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: "#b47cff", fontWeight: 700, textTransform: "uppercase" }}>
           {eyebrow}
         </div>
-        <div style={{ display: "flex", marginTop: 18, fontSize: 92, lineHeight: 1.05, fontWeight: 700, color: "#2a0f4f", maxWidth: 900 }}>
+        <div style={{ display: "flex", marginTop: 18, fontSize: 92, lineHeight: 1.05, fontWeight: 700, color: "#f5f3f8", maxWidth: 900 }}>
           {title}
-          <span style={{ color: "#e08cb5" }}>.</span>
+          <span style={{ color: "#ff7ac6" }}>.</span>
         </div>
-        <div style={{ display: "flex", marginTop: 28, fontSize: 34, color: "#4a3a5c", maxWidth: 900 }}>{subtitle}</div>
+        <div style={{ display: "flex", marginTop: 28, fontSize: 34, color: "#b9b3c6", maxWidth: 900 }}>{subtitle}</div>
       </div>
     ),
     {
