@@ -547,7 +547,7 @@ export const about = {
   paragraphs: [
     "Soy software developer en Medellín. Trabajo en Paystand y en Urpe AI Lab, y construyo sitios y apps para negocios reales, casi siempre con FourG Solutions.",
     "Empecé a programar a los 10 años haciendo animaciones en Roblox para mi canal de YouTube. Hoy me muevo entre frontend, APIs, IA y experiencias 3D, y estudio ciberseguridad y computación cuántica.",
-    "Participo en hackatons (gané Techcaribe Show 2026 y quedé de 2.ª en Monad Blitz) y doy charlas para explicar temas difíciles de forma simple.",
+    "Compito en hackatons: gané Techcaribe Show 2026 con Vitalis y quedé de 2.ª en Monad Blitz con PokeMonad.",
   ],
 };
 
@@ -608,7 +608,7 @@ export const process = [
   {
     n: "04",
     title: "Lo llevo a producción",
-    text: "Despliego, mido y sigo mejorando. La mayoría de mis proyectos están en uso por clientes reales.",
+    text: "Despliego, mido y sigo mejorando. Mis sitios para clientes están en producción y en uso hoy.",
   },
 ];
 

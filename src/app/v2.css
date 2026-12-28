@@ -1,16 +1,18 @@
 /* ===== Rediseño v2: hero con foto, cifras, experiencia, cómo trabajo y charlas ===== */
 
 /* ---------- logo monograma ---------- */
-.logo--mono{width:auto;height:auto;margin-top:17px}
+.logo--mono{width:auto;height:auto;text-decoration:none}
+.mainnav:has(.logo--mono){top:calc(47px + env(safe-area-inset-top,0px))}
 .logo__mark{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--line);color:#fff;font:700 22px/1 var(--f-display);letter-spacing:.02em;box-shadow:-5px 5px 0 var(--fill);transition:transform .2s,box-shadow .2s}
 .logo--mono:hover .logo__mark{transform:translate(2px,-2px);box-shadow:-7px 7px 0 var(--fill)}
-@media (max-width:512px){.logo--mono{margin-top:0}.logo__mark{width:46px;height:46px;border-radius:13px;font-size:18px}}
+@media (max-width:512px){.mainnav:has(.logo--mono){top:calc(26px + env(safe-area-inset-top,0px))}.logo__mark{width:46px;height:46px;border-radius:13px;font-size:18px}}
 
 /* ---------- etiqueta "confirmar" ---------- */
 .pending{display:inline-flex;align-items:center;margin:8px 0 0 8px;padding:3px 9px;border:1.5px dashed #c77700;border-radius:999px;background:#fff7e6;color:#8a5200;font:600 11px/1.3 "Inter Variable",var(--f-body);letter-spacing:.02em;vertical-align:middle;text-transform:none}
 .xp__body .pending,.tlist__item .pending,.job .pending{margin-left:0}
 
 /* ---------- hero ---------- */
+.hero2 .page-header__eyebrow{justify-content:flex-start;flex-wrap:wrap;line-height:1.5}
 .pagewrap--hero2{min-height:0}
 .hero2{position:relative;display:flex;align-items:center;min-height:min(100vh - 40px, 940px);padding:150px 0 90px;font-family:"Inter Variable",var(--f-body);line-height:1.5}
 .hero2__bar{position:absolute;top:38%;right:0;width:46%;height:230px;opacity:.7;background:repeating-linear-gradient(45deg,var(--fill) 0 3px,transparent 3px 8px);animation:fadeInSlide .8s ease-out .5s backwards}
@@ -44,7 +46,7 @@
 .portrait__shadow{position:absolute;inset:0;border-radius:30px;transform:translate(-18px,18px);background:repeating-linear-gradient(45deg,var(--w-pink) 0 3px,transparent 3px 8px)}
 .portrait__frame{position:absolute;inset:0;overflow:hidden;border:3px solid var(--w-violet);border-radius:30px;background:linear-gradient(160deg,#fbeef5,#efd2e2)}
 .portrait__img{object-fit:cover;object-position:50% 25%}
-.portrait__empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.75),transparent 60%),repeating-linear-gradient(45deg,rgba(138,31,214,.05) 0 2px,transparent 2px 12px)}
+.portrait__empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12%;gap:14px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.75),transparent 60%),repeating-linear-gradient(45deg,rgba(138,31,214,.05) 0 2px,transparent 2px 12px)}
 .portrait__initials{font:700 clamp(84px,10vw,128px)/1 var(--f-display);letter-spacing:-.04em;color:var(--w-violet);opacity:.9}
 .portrait__hint{padding:6px 12px;border:1.5px dashed #c77700;border-radius:999px;background:#fff7e6;color:#8a5200;font:600 12px/1.2 "Inter Variable",var(--f-body)}
 
@@ -86,7 +88,7 @@
 
 /* ---------- sobre mí: fotos ---------- */
 .aphotos{position:relative;justify-self:center;width:100%;max-width:460px;padding:0 0 70px 18px}
-.aphotos__event{position:absolute;right:-34px;bottom:0;z-index:3;width:46%;margin:0;padding:10px 10px 0;border:2px solid var(--w-line);border-radius:8px;background:#fff;box-shadow:-8px 8px 0 var(--w-pink);transform:rotate(3deg)}
+.aphotos__event{position:absolute;right:-34px;bottom:0;z-index:3;width:38%;margin:0;padding:10px 10px 0;border:2px solid var(--w-line);border-radius:8px;background:#fff;box-shadow:-8px 8px 0 var(--w-pink);transform:rotate(3deg)}
 .aphotos__event img{display:block;width:100%;height:auto;border-radius:4px}
 .aphotos__event figcaption{padding:10px 4px 12px;font:italic 400 14px/1.2 var(--f-display);color:var(--w-text);text-align:center}
 .about__duo--single{grid-template-columns:1fr}

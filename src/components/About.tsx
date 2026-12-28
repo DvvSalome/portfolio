@@ -93,7 +93,7 @@ export function About() {
           </div>
         </div>
 
-        <h2 className="about__sub reveal">Cómo trabajo</h2>
+        <h2 className="about__sub reveal">Lo que me define</h2>
         <ul className="traits">
           {traits.map((t, i) => (
             <li key={t.title} className="trait tilt reveal">
