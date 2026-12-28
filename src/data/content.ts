@@ -662,6 +662,11 @@ export const mentoring = {
   lede:
     "Te acompaño a empezar en tecnología, a sacar adelante tu proyecto o a preparar tu primera hackatón. Perdí mis primeras hackatones y ahora las gano, así que sé qué cosas ayudan y cuáles no.",
   pending: "precios y cupos",
+  proof: [
+    "20 proyectos publicados, 9 en producción con clientes.",
+    "Primer puesto en Techcaribe Show 2026 y segundo en Monad Blitz.",
+    "Cuatro charlas en 2026, de DevFest Cartagena a AI After Hours.",
+  ],
   offers: [
     { name: "Primera llamada", length: "20 min", text: "Me cuentas qué buscas y vemos si te puedo ayudar.", price: "Sin costo" },
     { name: "Sesión 1:1", length: "60 min", text: "Revisamos tu código, tu proyecto o tu ruta de aprendizaje, con tareas claras para la semana.", price: "140.000 COP o 40 USD" },

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Mentorias() {
   return (
     <main id="contenido">
-      <section className="page" aria-labelledby="mentorias-title">
+      <section className="page page--big" aria-labelledby="mentorias-title">
         <h1 id="mentorias-title">Mentorías</h1>
         <p className="page__lede">{mentoring.lede}</p>
       </section>
@@ -21,6 +21,11 @@ export default function Mentorias() {
         <div className="mentor__head">
           <h2 id="formatos">Formatos</h2>
           <p className="block__lede">Todas son por videollamada. Si estás en Colombia pagas en pesos; si no, en dólares.</p>
+          <ul className="proof" aria-label="Lo que traigo">
+            {mentoring.proof.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
         </div>
         <div className="mentor__body">
           <OfferList />
