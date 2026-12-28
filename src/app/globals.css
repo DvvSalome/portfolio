@@ -187,7 +187,6 @@ a:hover {
 
 .hero__photo {
   grid-column: 7 / -1;
-  margin-top: clamp(-120px, -7vw, -40px);
 }
 
 /* ---------- foto ---------- */
@@ -568,7 +567,7 @@ a:hover {
 }
 
 .band > * {
-  max-width: var(--max);
+  max-width: calc(var(--max) - 2 * var(--gutter));
   margin-inline: auto;
 }
 

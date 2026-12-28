@@ -4,9 +4,9 @@ import { links } from "@/data/content";
 export function ContactBand() {
   return (
     <section className="band" aria-labelledby="escribeme">
-      <h2 id="escribeme">¿Tienes un proyecto o una charla en mente?</h2>
+      <h2 id="escribeme">Para un proyecto, una charla o un puesto, escríbeme.</h2>
       <p>
-        Escríbeme por{" "}
+        Por{" "}
         <a href={links.instagram} target="_blank" rel="noopener">
           Instagram, @dvvsalom3
         </a>
