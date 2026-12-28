@@ -20,8 +20,7 @@ export default function Proyectos() {
       <section className="page" aria-labelledby="proyectos-title">
         <h1 id="proyectos-title">Proyectos</h1>
         <p className="page__lede">
-          {projects.length} proyectos, cada uno con su sitio en vivo o su código. Los sitios para clientes los hice casi
-          todos con FourG Solutions.
+          {projects.length} proyectos, cada uno con su sitio en vivo o su código.
         </p>
       </section>
 
@@ -41,7 +40,7 @@ export default function Proyectos() {
                       <span className="shot__title">{p.title}</span>
                     </Link>
                     <p>{p.description}</p>
-                    <p className="muted">{projectState(p)}</p>
+                    {projectState(p) && <p className="muted">{projectState(p)}</p>}
                   </li>
                 ))}
               </ul>

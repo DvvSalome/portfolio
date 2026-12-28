@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactBand } from "@/components/blocks/ContactBand";
-import { joinEs, projectState } from "@/components/blocks/Lists";
-import { projects, site } from "@/data/content";
+import { joinEs } from "@/components/blocks/Lists";
+import { projects, site, statusLabel } from "@/data/content";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
         <h1 id="case-title">{p.title}</h1>
         <p className="page__lede">{p.description}</p>
         <p className="muted">
-          {facts}. {projectState(p)}.
+          {[facts, p.award ?? (p.status ? statusLabel[p.status] : "")].filter(Boolean).join(". ")}.
         </p>
 
         {p.image && (
