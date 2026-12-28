@@ -666,7 +666,7 @@ export const mentoring = {
     { name: "Primera llamada", length: "20 min", text: "Me cuentas qué buscas y vemos si te puedo ayudar.", price: "Sin costo" },
     { name: "Sesión 1:1", length: "60 min", text: "Revisamos tu código, tu proyecto o tu ruta de aprendizaje, con tareas claras para la semana.", price: "140.000 COP o 40 USD" },
     { name: "Plan de un mes", length: "4 sesiones", text: "Una sesión por semana y preguntas por chat entre una y otra.", price: "480.000 COP o 140 USD" },
-    { name: "Preparación para hackatón", length: "90 min, en equipo", text: "Idea, alcance, demo y pitch, con lo que me funcionó en Techcaribe Show y Monad Blitz.", price: "220.000 COP o 65 USD" },
+    { name: "Preparación para hackatón", length: "90 min", text: "Para tu equipo: idea, alcance, demo y pitch, con lo que me funcionó en Techcaribe Show y Monad Blitz.", price: "220.000 COP o 65 USD" },
   ],
   topics: [
     { title: "Empezar en programación", text: "Qué aprender primero, cómo practicar y cómo armar tus primeros proyectos." },

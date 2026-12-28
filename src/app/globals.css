@@ -755,6 +755,10 @@ a:hover {
   align-items: start;
 }
 
+.mentor {
+  scroll-margin-top: 24px;
+}
+
 .mentor__head {
   position: sticky;
   top: 24px;
@@ -783,6 +787,7 @@ a:hover {
 
 .menu__len {
   margin-left: 6px;
+  white-space: nowrap;
   color: var(--ink-2);
   font-size: var(--step-0);
   font-weight: 400;
