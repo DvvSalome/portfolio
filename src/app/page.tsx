@@ -1,30 +1,101 @@
-import { ContactCTA } from "@/components/ContactCTA";
-import { OpenSource, Recognition, Services } from "@/components/home/HomeBlocks";
-import { SelectedWork } from "@/components/home/SelectedWork";
-import { Masthead } from "@/components/Masthead";
-import { PageChrome } from "@/components/PageChrome";
-import { Experience, Process, Proof, Talks } from "@/components/v2/HomeV2";
+import Image from "next/image";
+import Link from "next/link";
+import { ContactBand } from "@/components/blocks/ContactBand";
+import { Hackathons, Jobs, ProjectIndex, Talks } from "@/components/blocks/Lists";
+import { Pending } from "@/components/blocks/Pending";
+import { Photo } from "@/components/blocks/Photo";
+import { hero, links, projects } from "@/data/content";
+
+const lead = projects.find((p) => p.id === "certitradicion")!;
+const rest = projects.filter((p) => p.featured && p.id !== lead.id);
+const live = projects.filter((p) => p.status === "produccion").length;
 
 export default function Home() {
   return (
     <main id="contenido">
-      <div className="pagewrap pagewrap--hero2" id="inicio">
-        <Masthead />
-      </div>
-      <div className="home" id="explora">
-        <Proof />
-        <SelectedWork />
-        <Experience />
-        <Process />
-        <Talks />
-        <Services />
-        <OpenSource />
-        <Recognition />
-        <div className="subpage__cta">
-          <ContactCTA />
+      <section className="hero" aria-labelledby="nombre">
+        <h1 className="hero__name" id="nombre">
+          Salome
+          <br />
+          Arboleda
+        </h1>
+        <div className="hero__body">
+          <div className="hero__text prose">
+            <p className="hero__intro">{hero.intro}</p>
+            <p>
+              Ahora trabajo en {hero.now[0]!.org} <Pending what={hero.now[0]!.pending} /> y en {hero.now[1]!.org}.{" "}
+              {hero.origin}
+            </p>
+            <p>
+              Para trabajo o charlas, escríbeme por{" "}
+              <a href={links.instagram} target="_blank" rel="noopener">
+                Instagram
+              </a>{" "}
+              o{" "}
+              <a href={links.linkedin} target="_blank" rel="noopener">
+                LinkedIn
+              </a>
+              . Mi código está en{" "}
+              <a href={links.github} target="_blank" rel="noopener">
+                GitHub
+              </a>
+              .
+            </p>
+          </div>
+          <div className="hero__photo">
+            <Photo priority sizes="(max-width: 860px) 92vw, 44vw" />
+          </div>
         </div>
-      </div>
-      <PageChrome />
+      </section>
+
+      <section className="block" aria-labelledby="proyectos">
+        <h2 id="proyectos">Proyectos</h2>
+        <p className="block__lede">
+          Tengo {projects.length} publicados. {live} están en producción con clientes; los demás salieron de hackatones y de
+          cosas que quise entender por dentro.
+        </p>
+
+        <article className="lead" aria-labelledby="lead-title">
+          <Link href={`/proyectos/${lead.id}`} className="lead__shot" tabIndex={-1} aria-hidden="true">
+            <Image src={lead.image!} alt="" width={1280} height={800} sizes="(max-width: 860px) 92vw, 58vw" />
+          </Link>
+          <div className="lead__text">
+            <h3 id="lead-title">
+              <Link href={`/proyectos/${lead.id}`}>{lead.title}</Link>
+            </h3>
+            <p>{lead.description}</p>
+            <p className="muted">
+              {lead.context}, {lead.year}. En producción en{" "}
+              <a href={lead.links.demo} target="_blank" rel="noopener">
+                certitradicion.com
+              </a>
+              .
+            </p>
+          </div>
+        </article>
+
+        <ProjectIndex list={rest} />
+        <p className="block__more">
+          <Link href="/proyectos">Ver los {projects.length} proyectos</Link>
+        </p>
+      </section>
+
+      <section className="block" aria-labelledby="trabajo">
+        <h2 id="trabajo">Trabajo</h2>
+        <Jobs />
+      </section>
+
+      <section className="block" aria-labelledby="charlas">
+        <h2 id="charlas">Charlas</h2>
+        <Talks />
+      </section>
+
+      <section className="block" aria-labelledby="hackatones">
+        <h2 id="hackatones">Hackatones</h2>
+        <Hackathons />
+      </section>
+
+      <ContactBand />
     </main>
   );
 }

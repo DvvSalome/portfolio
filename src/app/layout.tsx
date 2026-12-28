@@ -1,15 +1,10 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { CommandMenu } from "@/components/CommandMenu";
-import { ScrollFX } from "@/components/motion/ScrollFX";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
-import { SvgDefs } from "@/components/SvgDefs";
 import { site } from "@/data/content";
 import { siteUrl } from "@/lib/site-url";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,9 +18,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
-  themeColor: "#09080d",
-  colorScheme: "dark",
+  themeColor: "#fafaf8",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -35,16 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#contenido">
           Saltar al contenido
         </a>
-        <div className="bgfx" aria-hidden="true">
-          <div className="bgfx__grid" />
-          <div className="bgfx__glow bgfx__glow--a" />
-          <div className="bgfx__glow bgfx__glow--b" />
-        </div>
-        <SvgDefs />
         <SiteNav />
         {children}
-        <CommandMenu />
-        <ScrollFX />
+        <SiteFooter />
         {/* solo en Vercel: en local el script no existe y daría 404 */}
         {process.env.VERCEL && <Analytics />}
       </body>

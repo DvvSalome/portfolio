@@ -13,8 +13,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const { id } = await params;
   const p = projects.find((x) => x.id === id);
   return ogCard({
-    eyebrow: "Proyecto · Salome Arboleda",
+    kicker: "Un proyecto de Salome Arboleda",
     title: p?.title ?? "Proyecto",
-    subtitle: p?.tags.join(" · ") ?? "",
+    subtitle: p?.description ?? "",
   });
 }

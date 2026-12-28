@@ -12,7 +12,7 @@ export const site = {
   name: "Salome Arboleda",
   description:
     "Software developer en Medellín. Construyo productos web y con IA para empresas y clientes reales, y doy charlas de computación cuántica e IA.",
-  year: "MMXXVI",
+  year: "2026",
   city: "Medellín",
 };
 
@@ -34,17 +34,15 @@ export const CONFIRMAR_VISIBLE = true;
 
 /* ---------- Inicio: hero ---------- */
 export const hero = {
-  eyebrow: "Software developer · Medellín, Colombia",
   title: "Salome Arboleda",
-  lede: ["Construyo productos web y con IA que", "llegan a producción", ": sitios y apps para clientes reales, herramientas internas y experiencias 3D."] as const,
+  intro:
+    "Soy desarrolladora de software en Medellín. Hago sitios y apps que hoy usan negocios reales, como Certitradición y Gestiones Eléctricas, y doy charlas sobre computación cuántica e IA.",
   now: [
-    { label: "Software developer", org: "Paystand", pending: "cargo y desde cuándo" },
-    { label: "Developer", org: "Urpe AI Lab" },
-  ] as { label: string; org: string; pending?: string }[],
-  badges: [
-    { k: "1.º", v: "Techcaribe Show 2026" },
-    { k: "Speaker", v: "DevFest Cartagena 2026" },
-  ],
+    { org: "Paystand", pending: "cargo y desde cuándo" },
+    { org: "Urpe AI Lab" },
+  ] as { org: string; pending?: string }[],
+  origin: "Empecé a programar a los 10 años, haciendo animaciones en Roblox para mi canal de YouTube.",
+  photoCaption: "Programando en la hackatón Build with AI, en Barranquilla.",
 };
 
 export const links = {
@@ -60,7 +58,7 @@ export const menuLinks = [
   { href: "/sobre-mi", label: "Sobre mí", hint: "Quién soy y qué me mueve." },
   { href: "/proyectos", label: "Proyectos", hint: "Lo que he construido." },
   { href: "/trayectoria", label: "Trayectoria", hint: "Trabajo, aprendizaje y logros." },
-  { href: "/contacto", label: "Contacto", hint: "Hablemos." },
+  { href: "/contacto", label: "Contacto", hint: "Instagram, LinkedIn y GitHub." },
 ] as const;
 
 /* ---------- Proyectos ---------- */
@@ -71,7 +69,7 @@ export type Group = "cliente" | "hackaton" | "personal";
 
 export const groups: { id: Group; title: string; sub: string }[] = [
   { id: "cliente", title: "Sitios para clientes", sub: "Negocios reales, en producción. Casi todos con FourG Solutions." },
-  { id: "hackaton", title: "Hackatons", sub: "Hechos en 24 a 48 horas, con equipo." },
+  { id: "hackaton", title: "Hackatones", sub: "Hechos en 24 a 48 horas, con equipo." },
   { id: "personal", title: "Experimentos y código abierto", sub: "Cosas que hago para aprender cómo funcionan por dentro." },
 ];
 
@@ -79,7 +77,7 @@ export type Status = "produccion" | "hackaton" | "experimento";
 
 export const statusLabel: Record<Status, string> = {
   produccion: "En producción",
-  hackaton: "Hackaton",
+  hackaton: "Hackatón",
   experimento: "Experimento",
 };
 
@@ -217,7 +215,7 @@ export const projects: Project[] = [
     category: "hackaton",
     group: "hackaton",
     status: "hackaton",
-    award: "2.º puesto · Monad Blitz",
+    award: "2.º puesto en Monad Blitz",
     context: "Hackaton Monad Blitz, 17 de octubre de 2026",
     year: "2026",
     featured: true,
@@ -388,7 +386,7 @@ export const projects: Project[] = [
     category: "ia",
     group: "hackaton",
     status: "hackaton",
-    award: "Ganadora · Techcaribe Show 2026",
+    award: "Ganadora de Techcaribe Show 2026",
     context: "Competencia en vivo con el equipo de Cooweb",
     year: "2026",
     accent: "violet",
@@ -410,7 +408,7 @@ export const projects: Project[] = [
     category: "hackaton",
     group: "hackaton",
     status: "hackaton",
-    context: "Build with AI · Barranquilla",
+    context: "Hackatón Build with AI, Barranquilla",
     year: "2026",
     accent: "violet",
     links: { code: gh("hackaton-barranquia") },
@@ -429,7 +427,7 @@ export const projects: Project[] = [
     category: "hackaton",
     group: "hackaton",
     status: "hackaton",
-    context: "Generative UI Hackathon · mayo 2026",
+    context: "Generative UI Hackathon, mayo de 2026",
     year: "2026",
     accent: "pink",
     links: { code: gh("agentstudio-actions") },
@@ -529,25 +527,13 @@ export const projects: Project[] = [
   },
 ];
 
-export const projectsIntro = {
-  id: "proyectos",
-  badge: "Demo en vivo o código en GitHub",
-  sub: "Sitios para clientes, hackatons y experimentos. Cada uno tiene su demo o su repositorio.",
-};
-
-export const stats = [
-  { value: String(projects.length), label: "proyectos" },
-  { value: String(projects.filter((p) => p.status === "produccion").length), label: "en producción" },
-  { value: String(projects.filter((p) => p.award).length), label: "con premio" },
-];
-
 /* ---------- Sobre mí ---------- */
 export const about = {
   title: "Developer, speaker y muy curiosa.",
   paragraphs: [
     "Soy software developer en Medellín. Trabajo en Paystand y en Urpe AI Lab, y construyo sitios y apps para negocios reales, casi siempre con FourG Solutions.",
     "Empecé a programar a los 10 años haciendo animaciones en Roblox para mi canal de YouTube. Hoy me muevo entre frontend, APIs, IA y experiencias 3D, y estudio ciberseguridad y computación cuántica.",
-    "Compito en hackatons: gané Techcaribe Show 2026 con Vitalis y quedé de 2.ª en Monad Blitz con PokeMonad.",
+    "Compito en hackatones. Perdí las primeras, seguí yendo y ahora las gano: gané Techcaribe Show 2026 con Vitalis y quedé de segunda en Monad Blitz con PokeMonad.",
   ],
 };
 
@@ -569,7 +555,7 @@ export const talkList: { date: string; event: string; place: string; title: stri
   },
   {
     date: "29 oct 2026",
-    event: "Movilidad Social · Students For Liberty",
+    event: "Movilidad Social, de Students For Liberty",
     place: "Universidad de Medellín",
     title: "No esperé permiso",
   },
@@ -582,42 +568,11 @@ export const talkList: { date: string; event: string; place: string; title: stri
   },
   {
     date: "22 oct 2026",
-    event: "AI After Hours · Visible Builders",
+    event: "AI After Hours, de Visible Builders",
     place: "Medellín",
     title: "Mi primer algoritmo cuántico: Grover en un computador de IBM",
   },
 ];
-
-/** Cómo trabajo (reemplaza la ficha salome.json del inicio). */
-export const process = [
-  {
-    n: "01",
-    title: "Entiendo el problema",
-    text: "Antes de escribir código defino qué se necesita, para quién y cómo sabremos que funciona.",
-  },
-  {
-    n: "02",
-    title: "Construyo con agentes de IA",
-    text: "Dirijo agentes de código para avanzar rápido, con un plan claro de qué tocar y qué no.",
-  },
-  {
-    n: "03",
-    title: "Reviso y pruebo",
-    text: "Leo cada cambio, lo pruebo en el navegador y reviso seguridad: permisos, datos y secretos.",
-  },
-  {
-    n: "04",
-    title: "Lo llevo a producción",
-    text: "Despliego, mido y sigo mejorando. Mis sitios para clientes están en producción y en uso hoy.",
-  },
-];
-
-export const traits = [
-  { icon: "search", title: "Curiosa", text: "Si algo funciona, quiero entender por qué. Así aprendí cuántica y seguridad." },
-  { icon: "flag", title: "Constante", text: "Perdí mis primeras hackatons. Seguí yendo y ahora las gano." },
-  { icon: "spark", title: "Versátil", text: "Web, IA, 3D, pagos y seguridad. Elijo la herramienta según el problema." },
-  { icon: "mic", title: "Explico fácil", text: "Doy charlas para que los temas difíciles se entiendan sin enredos." },
-] as const;
 
 export const interests = [
   { icon: "quantum", title: "Computación cuántica", text: "Corrí el algoritmo de Grover en un computador cuántico de IBM y lo convertí en charla y app." },
@@ -665,7 +620,7 @@ export const career: {
       period: "2026 – hoy",
       role: "Developer",
       org: "Urpe AI Lab",
-      text: "Construyo productos con IA de punta a punta: interfaces, APIs y despliegue. Participé en URPEVERSE, la oficina virtual 2D del laboratorio.",
+      text: "Construyo productos con IA: la interfaz, la API y el despliegue. Participé en URPEVERSE, la oficina virtual 2D del laboratorio.",
       skills: ["TypeScript", "React", "Next.js", "Node.js", "Supabase"],
       pending: "fechas y tu parte en URPEVERSE",
     },
@@ -699,55 +654,17 @@ export const career: {
 
 /* ---------- Contacto ---------- */
 export const contact = {
-  title: "Hablemos.",
-  lede: "¿Tienes un proyecto, una charla o un reto técnico? Escríbeme y te respondo pronto.",
-  reasons: ["Un proyecto", "Una charla", "Un reto"],
+  title: "Contacto",
+  lede: "Para un proyecto, una charla o un puesto, escríbeme. Por Instagram respondo más rápido.",
 };
 
 /* ---------- Inicio ---------- */
-export const techMarquee = [
-  "TypeScript", "React", "Next.js", "Node.js", "Python", "Supabase", "Three.js", "LangChain",
-  "OpenAI", "Gemini", "IBM Quantum", "Solidity", "Ciberseguridad", "Vercel",
-];
-
-
 /** Hackatons y comunidades donde he estado (texto, no logos). */
-export const events = [
-  "Build with AI · Barranquilla",
-  "Techcaribe Show 2026",
-  "Monad Blitz",
-  "Generative UI Hackathon",
-  "Caribeconf · Cartagena",
-  "Urpe AI Lab",
-];
+export const events = ["Build with AI en Barranquilla", "Generative UI Hackathon", "Caribeconf en Cartagena"];
 
 
-
-export const services = [
-  {
-    icon: "code",
-    title: "Desarrollo web",
-    text: "Sitios y apps rápidas, accesibles y bonitas. Del diseño al despliegue.",
-    tools: ["Next.js", "React", "TypeScript", "Supabase"],
-  },
-  {
-    icon: "spark",
-    title: "Productos con IA",
-    text: "Asistentes, flujos con LLMs y visión por computador que resuelven algo concreto.",
-    tools: ["OpenAI", "Gemini", "LangChain", "MediaPipe"],
-  },
-  {
-    icon: "quantum",
-    title: "Cuántica y seguridad",
-    text: "Experimentos, demos y charlas para explicar temas difíciles sin enredar a nadie.",
-    tools: ["IBM Quantum", "Qiskit", "Python"],
-  },
-] as const;
-
-/** Repos que muestro como "hecho en público". */
-export const openSource = ["certitradicion", "laboratorio-grover", "argos"];
 
 export const awards = [
-  { place: "1.º", title: "Techcaribe Show 2026", text: "Vitalis · con Cooweb", href: "https://www.instagram.com/p/DcHyJ4xjJ84/" },
-  { place: "2.º", title: "Monad Blitz", text: "PokeMonad", href: "https://github.com/DvvSalome/pokemonad" },
+  { place: "Primer puesto", title: "Techcaribe Show 2026", text: "con Vitalis, un asistente de triaje médico con IA, junto al equipo de Cooweb", href: "https://www.instagram.com/p/DcHyJ4xjJ84/" },
+  { place: "Segundo puesto", title: "Monad Blitz", text: "con PokeMonad, un mundo 3D para aprender blockchain jugando", href: "https://github.com/DvvSalome/pokemonad" },
 ];

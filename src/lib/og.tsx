@@ -4,12 +4,11 @@ import { ImageResponse } from "next/og";
 
 export const ogSize = { width: 1200, height: 630 };
 
-const fontPath = (w: number) =>
-  join(process.cwd(), "node_modules/@fontsource/bitter/files", `bitter-latin-${w}-normal.woff`);
+const font = (file: string) => readFile(join(process.cwd(), "src/assets/fonts", file));
 
-/** Tarjeta para redes (Open Graph) con la paleta del inicio. */
-export async function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
-  const [regular, bold] = await Promise.all([readFile(fontPath(400)), readFile(fontPath(700))]);
+/** Tarjeta para redes (Open Graph): papel, tinta y la franja amarilla del sitio. */
+export async function ogCard({ kicker, title, subtitle }: { kicker: string; title: string; subtitle: string }) {
+  const [regular, wide] = await Promise.all([font("archivo-400.ttf"), font("archivo-expanded-800.ttf")]);
   return new ImageResponse(
     (
       <div
@@ -18,56 +17,27 @@ export async function ogCard({ eyebrow, title, subtitle }: { eyebrow: string; ti
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "70px 90px",
-          background: "radial-gradient(900px 500px at 75% -10%, rgba(139,92,246,0.55), transparent 70%), #09080d",
-          fontFamily: "Bitter",
-          position: "relative",
+          justifyContent: "space-between",
+          background: "#fafaf8",
+          color: "#1f1d29",
+          fontFamily: "Archivo",
         }}
       >
-        <svg width="520" height="150" viewBox="0 0 520 150" style={{ position: "absolute", right: 0, bottom: 0 }}>
-          <defs>
-            <pattern id="st" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="4" height="11" fill="rgba(180,124,255,0.18)" />
-            </pattern>
-          </defs>
-          <rect width="520" height="150" fill="url(#st)" />
-        </svg>
-        <div
-          style={{
-            position: "absolute",
-            right: 90,
-            top: 70,
-            width: 110,
-            height: 110,
-            borderRadius: 26,
-            background: "linear-gradient(120deg, #c084fc, #f472b6, #fb923c)",
-            boxShadow: "0 20px 60px rgba(244,114,182,0.5)",
-            color: "#0b0a10",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 48,
-            fontWeight: 700,
-          }}
-        >
-          SA
+        <div style={{ display: "flex", flexDirection: "column", padding: "72px 80px 0" }}>
+          <div style={{ display: "flex", fontSize: 30, color: "#575466" }}>{kicker}</div>
+          <div style={{ display: "flex", marginTop: 20, fontFamily: "Archivo Wide", fontSize: title.length > 18 ? 84 : 112, lineHeight: 0.95, letterSpacing: -3 }}>
+            {title}
+          </div>
+          <div style={{ display: "flex", marginTop: 30, fontSize: 34, maxWidth: 960, color: "#3b3947" }}>{subtitle}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: "#b47cff", fontWeight: 700, textTransform: "uppercase" }}>
-          {eyebrow}
-        </div>
-        <div style={{ display: "flex", marginTop: 18, fontSize: 92, lineHeight: 1.05, fontWeight: 700, color: "#f5f3f8", maxWidth: 900 }}>
-          {title}
-          <span style={{ color: "#ff7ac6" }}>.</span>
-        </div>
-        <div style={{ display: "flex", marginTop: 28, fontSize: 34, color: "#b9b3c6", maxWidth: 900 }}>{subtitle}</div>
+        <div style={{ display: "flex", height: 28, background: "#f4c430" }} />
       </div>
     ),
     {
       ...ogSize,
       fonts: [
-        { name: "Bitter", data: regular, weight: 400, style: "normal" },
-        { name: "Bitter", data: bold, weight: 700, style: "normal" },
+        { name: "Archivo", data: regular, weight: 400, style: "normal" },
+        { name: "Archivo Wide", data: wide, weight: 800, style: "normal" },
       ],
     },
   );
