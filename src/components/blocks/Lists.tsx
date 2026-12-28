@@ -41,6 +41,24 @@ export function Talks() {
   );
 }
 
+/** Charlas en el inicio: tarjetas de texto en dos columnas, con la fecha arriba. */
+export function TalkGrid() {
+  return (
+    <ul className="talks">
+      {talkList.map((t) => (
+        <li key={t.date}>
+          <p className="talks__when">{t.date}</p>
+          <h3>{t.title}</h3>
+          <p className="muted">
+            {t.event}, {t.place}.
+          </p>
+          <Pending what={t.pending} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Hackathons() {
   return (
     <div className="prose">

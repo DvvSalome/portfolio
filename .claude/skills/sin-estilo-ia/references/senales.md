@@ -3,7 +3,7 @@
 Cada señal tiene: qué es, cómo se detecta (`lint:` = lo atrapa `scripts/slop-lint.mjs`; `ojo:` = hay que verlo en captura) y qué hacer en su lugar.
 Severidad: **alta** delata sola; **media** delata junto a otras; **baja** solo suma.
 
-Fuentes: skill oficial `frontend-design` de Anthropic, Impeccable (pbakaus), Hallmark (Nutlope), Taste Skill, de-llm-ui, artículos de 21st.dev, Developers Digest, The Fountain Institute, better-design.com, joshuasnoddy.com, 77labs, sitepeel, uxdesign.cc, hilos de Hacker News y posts de diseñadores en X (2025–2026).
+Fuentes completas en `fuentes.md`.
 
 ---
 
@@ -21,6 +21,9 @@ Fuentes: skill oficial `frontend-design` de Anthropic, Impeccable (pbakaus), Hal
 | C8 | Texto gris medio sobre oscuro que apenas pasa contraste. | media | ojo | Mínimo 4.5:1 en texto. |
 | C9 | #000 o #fff puros. | baja | lint: `pure-bw` | Neutros teñidos hacia el color de marca (croma 0.005–0.01 en OKLCH). |
 | C10 | "Internet blue" o colores primarios/pastel por defecto. | baja | ojo | Color con historia. |
+| C11 | Gradientes en malla o radiales "atmosféricos" como fondo (la recomendación anti-slop de 2025 que se volvió slop). | media | lint: `glow-blob`, `mesh-bg` | Fondo liso o una textura que salga del tema. |
+| C12 | Grano/ruido superpuesto a toda la página para "darle calidez". | baja | lint: `noise-overlay` | Textura solo donde el tema la justifica, nunca sobre texto. |
+| C13 | Editorial monocromo: papel, tinta, una sola tinta de acento y nada más (esterilidad). | media | ojo | Una firma que salga del tema; color comprometido en al menos un momento. |
 
 ## 2. Tipografía
 
@@ -34,6 +37,9 @@ Fuentes: skill oficial `frontend-design` de Anthropic, Impeccable (pbakaus), Hal
 | T6 | Title Case En Cada Palabra. | baja | ojo | Solo la primera letra (en español es la norma). |
 | T7 | Jerarquía plana: títulos menos de 1.2× el cuerpo, o 9 tamaños distintos sin escala. | media | ojo | Escala con razón ≥ 1.25 y 4–6 tamaños. |
 | T8 | Líneas de texto de más de 80 caracteres. | baja | ojo | `max-width: 65ch` en prosa. |
+| T9 | Nombre o título gigante en grotesca expandida ocupando toda la pantalla como único recurso. | baja | ojo | Está bien si hay más personalidad; solo, es el "portafolio de plantilla" de 2026. |
+| T10 | Año en números romanos (© MMXXVI) u otros adornos "elegantes" sin razón. | media | lint: `roman-year` | El año normal. |
+| T11 | Comillas rectas (") y tres puntos (...) en el texto visible. | baja | ojo | “ ”, « », …. |
 
 ## 3. Estructura y layout
 
@@ -53,6 +59,15 @@ Fuentes: skill oficial `frontend-design` de Anthropic, Impeccable (pbakaus), Hal
 | L12 | Todas las secciones en el mismo orden de plantilla: hero → logos → features → stats → testimonios → pricing → CTA → footer. | media | ojo | El orden lo decide el contenido. |
 | L13 | Barra de progreso de scroll, cursor personalizado, menú ⌘K en un sitio de 5 páginas. | baja | ojo | Solo si resuelven algo. |
 | L14 | Iconos de una línea genéricos en todo, o emojis como íconos. | media | lint: `emoji-heading` + ojo | Un set coherente, o sin íconos si el texto basta. |
+| L15 | Broadsheet: reglas finas por todas partes, radio cero, columnas tipo periódico (modo 3 de Anthropic). | media | ojo | Úsalo solo si el tema es prensa o texto; si no, dale otra forma. |
+| L16 | Bento grid (bloques de tamaños distintos con cosas variadas). | media | ojo | Solo si cada bloque es un contenido real de tamaño distinto. |
+| L17 | Widgets de "persona tech": hora local, "Disponible para proyectos", "Ahora escuchando", "Currently". | media | lint: `local-time` + ojo | Si importa, una frase. |
+| L18 | Marquee infinito de logos o tecnologías. | media | lint: `marquee` | Lista normal, o nada. |
+| L19 | Paleta de comandos (⌘K), barra de progreso de scroll, cursor personalizado en sitios chicos. | media | lint: `cmdk`, `scroll-progress`, `custom-cursor` | Solo si el sitio es grande o el cursor es la firma. |
+| L20 | Header pegajoso con blur y bordes redondeados flotando. | media | lint: `glassmorphism` | Header simple en el flujo. |
+| L21 | Secciones etiquetadas como ruta o código ("/proyectos", "// about", "<Section />"). | media | ojo | Título normal. |
+| L22 | Hero con más de ~12 palabras de frase, o más de 2 botones. | baja | ojo | Titular corto, una frase, una o dos acciones (Hallmark). |
+| L23 | Dos secciones seguidas con la misma estructura (título + grilla, título + grilla). | media | ojo | Cambia la forma de cada sección. |
 
 ## 4. Efectos y motion
 
@@ -65,6 +80,10 @@ Fuentes: skill oficial `frontend-design` de Anthropic, Impeccable (pbakaus), Hal
 | M5 | Easing con rebote/elástico. | baja | lint: `bounce-easing` | Ease-out exponencial: `cubic-bezier(0.16, 1, 0.3, 1)`. |
 | M6 | `transition: all` y animar width/height/margin. | baja | lint: `transition-all` | Solo `transform` y `opacity`. |
 | M7 | Bordes animados con `conic-gradient` girando. | media | lint: `conic-spin` | Nada. |
+| M8 | Entradas desde `scale(0)` o con `ease-in`. | baja | lint: `scale-zero`, `ease-in` | Desde 0.95 + opacidad; `ease-out`. |
+| M9 | Animaciones sin versión `prefers-reduced-motion`. | media | lint: `no-reduced-motion` | Quitar movimiento y dejar opacidad. |
+| M10 | Hover con resorte, rotación o tilt 3D que sigue el mouse en tarjetas. | media | lint: `hover-scale` + ojo | Hover que informa. |
+| M11 | Contadores que suben de 0 al número al hacer scroll. | media | lint: `count-up` | El número quieto. (De paso: si el contador arranca de un valor raro, se ven números negativos.) |
 
 ## 5. Texto (copy)
 
@@ -78,7 +97,9 @@ Fuentes: skill oficial `frontend-design` de Anthropic, Impeccable (pbakaus), Hal
 | W6 | Títulos de sección de plantilla: "Lo que me define", "En qué te puedo ayudar", "Cómo trabajo". | media | ojo | Títulos con información. |
 | W7 | Explicar lo obvio en la interfaz ("Haz clic para ver más"). | baja | ojo | Quitar. |
 | W8 | Métricas, testimonios o logos inventados. | alta | ojo | Datos reales o un marcador visible "[pendiente]". |
+| W9 | Copy que resume en vez de decir: "Apasionada por la tecnología", "Me encanta resolver problemas". | media | lint: `generic-copy` | Un hecho concreto en su lugar. |
+| W10 | Tríadas por reflejo ("rápido, accesible y bonito"; "diseño, código y despliegue"). | baja | ojo | Una cosa dicha bien. |
 
-## 6. Señales de "vibe coded" fuera del diseño
+## 6. Señales de "vibe coded" fuera del diseño (se revisan con `oficio.md`)
 
 No son estéticas pero delatan igual: favicon del framework, título de pestaña de la plantilla, previsualización vacía al compartir el link, páginas internas sin estilo, footer con links muertos, errores en consola, scroll horizontal en celular, sin foco visible al usar teclado, `alert()` para errores.

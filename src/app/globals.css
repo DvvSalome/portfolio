@@ -283,41 +283,42 @@ a:hover {
   margin-top: 28px;
 }
 
-/* proyecto principal: captura grande + texto */
-.lead {
+/* proyectos del inicio: uno grande y dos al lado */
+.work {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 32px;
-  align-items: end;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px;
   margin-top: 36px;
+  align-items: start;
 }
 
-.lead__shot {
-  grid-column: 1 / span 7;
-  background: none;
+.work h3 {
+  margin-top: 14px;
+  font-size: var(--step-1);
 }
 
-.lead__shot:hover {
-  background: none;
-}
-
-.lead__shot img {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-}
-
-.lead__text {
-  grid-column: 8 / -1;
-}
-
-.lead__text h3 {
+.lead h3 {
   font-size: var(--step-2);
   font-stretch: 112%;
 }
 
-.lead__text p {
-  margin-top: 12px;
+.work p {
+  margin-top: 8px;
+  max-width: 56ch;
+}
+
+.lead .muted {
+  margin-top: 10px;
+}
+
+.work__side {
+  display: grid;
+  gap: 36px;
+  margin-top: clamp(0px, 6vw, 88px);
+}
+
+.work__side p {
+  color: var(--ink-2);
 }
 
 /* índice de proyectos */
@@ -441,6 +442,8 @@ a:hover {
 .shot {
   display: block;
   text-decoration: none;
+  overflow: hidden;
+  border-radius: 3px;
 }
 
 .shot:hover {
@@ -559,11 +562,12 @@ a:hover {
   color: var(--ink-2);
 }
 
-/* franja de contacto: el único bloque de color */
+/* franja de contacto: tinta, para cerrar distinto al bloque amarillo de Grover */
 .band {
   margin-top: clamp(80px, 11vw, 140px);
   padding: clamp(48px, 7vw, 88px) var(--gutter);
-  background: var(--marker);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .band > * {
@@ -584,11 +588,192 @@ a:hover {
 }
 
 .band p a {
-  text-decoration-color: var(--ink);
+  text-decoration-color: var(--marker);
 }
 
 .band p a:hover {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+.band :focus-visible {
+  outline-color: var(--marker);
+}
+
+/* Grover: la firma del sitio, en el amarillo de la escarapela */
+.lab {
+  margin-top: clamp(80px, 11vw, 140px);
+  padding: clamp(48px, 7vw, 96px) var(--gutter);
+  background: var(--marker);
+}
+
+.lab__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  margin: 0 auto;
+  align-items: center;
+}
+
+.lab h2 {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+}
+
+.lab__text p {
+  margin-top: 16px;
+  max-width: 44ch;
+}
+
+.lab a {
+  text-decoration-color: var(--ink);
+}
+
+.lab a:hover {
   background: var(--paper);
+}
+
+.grover__plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(6px, 1.2vw, 14px);
+  height: clamp(220px, 30vw, 320px);
+  padding-bottom: 28px;
+}
+
+.grover__axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((100% - 28px) / 2);
+  border-top: 2px solid var(--ink);
+}
+
+.grover__col {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.grover__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(50% + 14px);
+  height: calc(50% - 14px);
+  background: var(--ink);
+  transform-origin: bottom;
+  transition: transform 0.45s var(--ease), background-color 0.2s var(--ease);
+}
+
+.grover__col.is-marked .grover__bar {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .grover__col:not(.is-marked):hover .grover__bar {
+    background: var(--ink-2);
+  }
+}
+
+.grover__ket {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-size: clamp(0.72rem, 1.3vw, 0.9rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grover__col.is-marked .grover__ket {
+  font-weight: 700;
+}
+
+.grover__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.grover__go,
+.grover__reset {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.16s var(--ease), background-color 0.2s var(--ease);
+}
+
+.grover__go {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.grover__reset {
+  background: transparent;
+  color: var(--ink);
+}
+
+.grover__reset:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.grover__go:active,
+.grover__reset:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.grover__note {
+  min-height: 3.2em;
+  margin-top: 14px;
+  max-width: 52ch;
+}
+
+/* charlas del inicio */
+.talks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 48px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talks h3 {
+  margin-top: 4px;
+  font-size: var(--step-1);
+}
+
+.talks .muted {
+  margin-top: 6px;
+}
+
+.talks .pending {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.talks__when {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
 }
 
 /* pie */
@@ -616,15 +801,14 @@ main:not(:has(.band)) + .foot {
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .hero__body,
-  .lead,
+  .work,
+  .lab__inner,
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .hero__text,
   .hero__photo,
-  .lead__shot,
-  .lead__text,
   .split__aside,
   .split > .prose,
   .split--case > .prose,
@@ -642,8 +826,13 @@ main:not(:has(.band)) + .foot {
   }
 
   .defs,
-  .shots {
+  .shots,
+  .talks {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work__side {
+    margin-top: 0;
   }
 }
 

@@ -24,8 +24,15 @@ que siga la skill `.claude/skills/sin-estilo-ia` y que corra `npm run lint:ia` (
 | marcador | #f4c430 | subrayado de links y la franja de contacto |
 | marcador-suave | #fbe7a1 | fondo de hover y de "por confirmar" |
 
-El amarillo sale de la escarapela de la foto de la hackatón. Es el único color: subrayados en todo el sitio
-y una franja comprometida al final de cada página.
+El amarillo sale de la escarapela de la foto de la hackatón. Estrategia: contenida en casi todo (subrayados y
+hover) con un momento comprometido: la sección de Grover inunda la pantalla de amarillo. El cierre de cada página
+es una franja de tinta, para que los dos bloques de color no se repitan.
+
+## Firma
+Grover en ocho barras: la idea de su charla de computación cuántica convertida en una pieza que se toca. Cada barra
+es la amplitud de un estado de 3 qubits; se elige cuál buscar, se aplica el oráculo (voltea el signo) y la difusión
+(lo amplifica). Si se itera de más, la probabilidad baja, como en el algoritmo real. Solo un proyecto de alguien que
+da charlas de cuántica tendría esto.
 
 ## Tipografía
 - Una sola familia: Archivo (variable, con eje de ancho).
@@ -42,18 +49,22 @@ ARBOLEDA
 texto (5 col)          |  foto real 4:5 (6 col), sube un poco hacia el nombre
                        |  pie de foto
 Proyectos
-[captura grande Certitradición, 7 col]  [nombre, qué es, dónde está]
-tabla: proyecto | qué es | estado
-Trabajo / Charlas: filas con fecha a la izquierda (son cronologías reales)
+[captura grande Certitradición, 7 col]   [FourG inmersivo]
+                                         [PokeMonad]
+tabla con el resto de destacados
+[bloque amarillo a todo el ancho: texto 5 col | Grover interactivo 7 col]
+Trabajo: filas con periodo (cronología real)
+Charlas: dos columnas de texto (forma distinta a Trabajo)
 Hackatones: dos frases
-[franja amarilla: ¿Tienes un proyecto o una charla en mente?]
+[franja de tinta: Para un proyecto, una charla o un puesto, escríbeme.]
 ```
 Alineado a la izquierda. Asimetría en el hero (texto estrecho, foto grande). Tablas y filas en lugar de tarjetas.
 
 ## Principios
 1. Si algo es una lista, se ve como lista. Tarjetas solo para cosas que se accionan por separado.
 2. Cada frase nombra algo real: un cliente, una ciudad, un año, un premio.
-3. Sin motion de entrada. El único movimiento es el hover de los links (fondo amarillo suave).
+3. Sin motion de entrada. El movimiento responde a lo que hace la persona: las barras de Grover, el hover de los
+   links y un leve zoom en las capturas (solo con mouse).
 
 ## Lo que no vamos a hacer
 Degradados, texto con degradado, brillos, glassmorphism, tema oscuro por defecto, etiquetas encima de los

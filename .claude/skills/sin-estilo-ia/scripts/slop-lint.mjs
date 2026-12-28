@@ -51,6 +51,22 @@ const RULES = {
   "em-dash": { sev: "media", id: "W3", msg: "Raya (—) en el texto. Coma, dos puntos o punto." },
   "generic-copy": { sev: "alta", id: "W4", msg: "Frase genérica que serviría para cualquier producto." },
   "generic-cta": { sev: "media", id: "W5", msg: "CTA genérico. El botón debe decir exactamente qué pasa." },
+  "mesh-bg": { sev: "media", id: "C11", msg: "Fondo con varios radial-gradient en capas (malla atmosférica)." },
+  "noise-overlay": { sev: "baja", id: "C12", msg: "Grano/ruido superpuesto a toda la página." },
+  "roman-year": { sev: "media", id: "T10", msg: "Año en números romanos. Usa el año normal." },
+  "local-time": { sev: "media", id: "L17", msg: "Widget de hora local o de estado ('disponible', 'ahora escuchando')." },
+  "marquee": { sev: "media", id: "L18", msg: "Marquee infinito de logos o tecnologías." },
+  "cmdk": { sev: "media", id: "L19", msg: "Paleta de comandos (⌘K). Solo en sitios grandes." },
+  "scroll-progress": { sev: "media", id: "L19", msg: "Barra de progreso de scroll." },
+  "custom-cursor": { sev: "media", id: "L19", msg: "Cursor personalizado o que sigue al mouse." },
+  "scale-zero": { sev: "baja", id: "M8", msg: "Entrada desde scale(0). Empieza en 0.95 con opacidad 0." },
+  "ease-in": { sev: "baja", id: "M8", msg: "ease-in en interfaz. Usa ease-out para entrar y salir." },
+  "no-reduced-motion": { sev: "media", id: "M9", msg: "Hay animaciones pero ninguna regla prefers-reduced-motion." },
+  "count-up": { sev: "media", id: "M11", msg: "Contador animado que sube hasta el número." },
+  "overflow-root": { sev: "baja", id: "oficio", msg: "overflow: hidden o 100vw en la raíz. Usa overflow-x: clip." },
+  "outline-none": { sev: "media", id: "oficio", msg: "outline: none sin ningún :focus-visible en el proyecto." },
+  "zoom-lock": { sev: "media", id: "oficio", msg: "Zoom bloqueado (user-scalable=no o maximum-scale=1)." },
+  "sterile": { sev: "baja", id: "C13", msg: "Posible esterilidad: casi sin color propio ni imágenes. ¿Dónde está la firma?" },
 };
 const WEIGHT = { alta: 10, media: 4, baja: 1 };
 
@@ -112,7 +128,7 @@ function walk(p, acc = []) {
 }
 
 const findings = [];
-const projectFlags = { cream: [], terracotta: [], reveals: [] };
+const projectFlags = { cream: [], terracotta: [], reveals: [], animates: false, reduced: false, focus: false, outlineNone: [], hues: new Set(), images: 0 };
 function add(rule, file, line, snippet) {
   findings.push({ rule, ...RULES[rule], file, line, snippet: snippet.trim().slice(0, 140) });
 }
@@ -148,6 +164,17 @@ function lintCss(file, text) {
     const cb = l.match(/cubic-bezier\(([^)]+)\)/);
     chk("bounce-easing", cb && cb[1].split(",").map(Number).some((v, k) => (k === 1 || k === 3) && (v > 1 || v < 0)));
     chk("conic-spin", /conic-gradient/.test(l) && /var\(--[\w-]*(ang|angle|rot)/.test(text));
+    chk("scale-zero", /scale\(\s*0\s*\)/.test(l));
+    chk("ease-in", /(transition|animation)[^;]*\bease-in\b(?!-out)/.test(l) || /--ease-in\s*:/.test(l) === false && /timing-function\s*:\s*ease-in\b(?!-out)/.test(l));
+    chk("overflow-root", /^\s*(html|body)\b[^{]*\{[^}]*(overflow(-x)?\s*:\s*hidden|width\s*:\s*100vw)/.test(l));
+    chk("custom-cursor", /cursor\s*:\s*(none|url\()/.test(l));
+    chk("noise-overlay", /(noise|grain)/i.test(l) && /(background|url|feTurbulence)/.test(l));
+    if ((l.match(/radial-gradient\(/g) || []).length >= 2) chk("mesh-bg", true);
+    if (/@keyframes|animation\s*:|transition\s*:/.test(l)) projectFlags.animates = true;
+    if (/prefers-reduced-motion/.test(l)) projectFlags.reduced = true;
+    if (/:focus-visible/.test(l)) projectFlags.focus = true;
+    if (/outline\s*:\s*(none|0)\b/.test(l)) projectFlags.outlineNone.push(`${file}:${n}`);
+    for (const c of cols) if (isSaturated(c) && c.l > 0.25) projectFlags.hues.add(Math.round(c.h / 30));
     chk("grid-bg", /linear-gradient\([^)]*1px\s*,\s*transparent\s+1px/.test(l) || /radial-gradient\([^)]*1px\s*,\s*transparent/.test(l));
     if (cols.some((c) => c.l > 0.9 && c.h >= 30 && c.h <= 60 && c.s > 0.15 && c.s < 0.6)) projectFlags.cream.push(`${file}:${n}`);
     if (cols.some((c) => c.h >= 8 && c.h <= 25 && c.s > 0.45 && c.l > 0.45 && c.l < 0.65)) projectFlags.terracotta.push(`${file}:${n}`);
@@ -214,8 +241,21 @@ function lintMarkup(file, text, ext) {
       chk("default-font", /from\s+["']@fontsource(-variable)?\/(inter|roboto)["']|\bInter\(\{|next\/font\/google["'][\s\S]*\bInter\b/.test(l));
       chk("slop-font", /@fontsource(-variable)?\/(instrument-serif|space-grotesk|space-mono|geist|bricolage-grotesque|jetbrains-mono)/.test(l) || /\b(Instrument_Serif|Space_Grotesk|Space_Mono|Geist|Geist_Mono|Bricolage_Grotesque|JetBrains_Mono)\b/.test(l));
       if (/\b(reveal|fade-up|fade-in-up|data-aos|whileInView|animate-fade)/.test(l)) projectFlags.reveals.push(`${file}:${n}`);
+      chk("local-time", /(LocalTime|hora local|local time|timeZone:\s*["'][A-Za-z_]+\/|Disponible para|Available for (work|hire)|now playing|ahora escuchando)/i.test(l));
+      chk("marquee", /\b(marquee|Marquee|ticker|infinite-scroll|logo-cloud|LogoCloud)\b/.test(l));
+      chk("cmdk", /\b(CommandMenu|CommandPalette|cmdk|⌘K)\b/.test(l));
+      chk("scroll-progress", /(scroll-progress|ScrollProgress|scrollYProgress|reading-progress)/.test(l));
+      chk("custom-cursor", /(CustomCursor|cursor-follower|cursorFollower|MagneticCursor)/.test(l));
+      chk("count-up", /(CountUp|countUp|AnimatedNumber|NumberTicker|useCountUp)/.test(l));
+      chk("zoom-lock", /user-scalable\s*=\s*no|maximumScale:\s*1\b|maximum-scale\s*=\s*1\b/.test(l));
+      chk("ease-in", /ease:\s*["']easeIn["']/.test(l));
+      chk("scale-zero", /scale:\s*0\s*[,}]/.test(l));
+      if (/(<img\b|<Image\b|<video\b|\.(webp|avif|jpe?g|png)["'`])/.test(l)) projectFlags.images++;
+      if (/(animate=|whileInView|motion\.|@keyframes|animation:)/.test(l)) projectFlags.animates = true;
+      if (/prefers-reduced-motion|useReducedMotion/.test(l)) projectFlags.reduced = true;
       chk("emoji-heading", /<(h[1-3]|nav|a)\b[^>]*>[^<]*\p{Extended_Pictographic}/u.test(l));
     }
+    chk("roman-year", /\b(MM[XVI]{1,6}|MCM[XCLVI]+)\b/.test(l));
     // copy (markup y datos)
     const strip = l.replace(/className=["'`][^"'`]*["'`]/g, "").replace(/(href|src|url)\s*[:=]\s*["'`][^"'`]*["'`]/g, "");
     const hasText = />[^<{]*\S/.test(strip) || /["'`][^"'`]*\s[^"'`]*["'`]/.test(strip);
@@ -256,6 +296,12 @@ for (const f of files) {
 }
 if (projectFlags.cream.length && projectFlags.terracotta.length)
   add("cream-terracotta", projectFlags.cream[0].split(":")[0], +projectFlags.cream[0].split(":")[1], "crema + terracota en el mismo proyecto");
+if (projectFlags.animates && !projectFlags.reduced)
+  add("no-reduced-motion", ".", 0, "el proyecto anima pero no tiene prefers-reduced-motion");
+if (projectFlags.outlineNone.length && !projectFlags.focus)
+  add("outline-none", projectFlags.outlineNone[0].split(":")[0], +projectFlags.outlineNone[0].split(":")[1], "outline: none sin :focus-visible");
+if (projectFlags.hues.size <= 1 && projectFlags.images < 3)
+  add("sterile", ".", 0, `${projectFlags.hues.size} tono(s) de color propio y ${projectFlags.images} imagen(es)`);
 if (projectFlags.reveals.length > 5)
   add("reveal-everywhere", projectFlags.reveals[0].split(":")[0], +projectFlags.reveals[0].split(":")[1], `${projectFlags.reveals.length} elementos con animación de entrada`);
 

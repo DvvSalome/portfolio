@@ -1,13 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactBand } from "@/components/blocks/ContactBand";
-import { Hackathons, Jobs, ProjectIndex, Talks } from "@/components/blocks/Lists";
+import { Grover } from "@/components/blocks/Grover";
+import { Hackathons, Jobs, ProjectIndex, TalkGrid } from "@/components/blocks/Lists";
 import { Pending } from "@/components/blocks/Pending";
 import { Photo } from "@/components/blocks/Photo";
 import { hero, links, projects } from "@/data/content";
 
-const lead = projects.find((p) => p.id === "certitradicion")!;
-const rest = projects.filter((p) => p.featured && p.id !== lead.id);
+const byId = (id: string) => projects.find((p) => p.id === id)!;
+const lead = byId("certitradicion");
+const side = [byId("fourg-inmersivo"), byId("pokemonad")];
+const rest = projects.filter((p) => p.featured && p.id !== lead.id && !side.includes(p));
 const live = projects.filter((p) => p.status === "produccion").length;
 
 export default function Home() {
@@ -55,11 +58,11 @@ export default function Home() {
           cosas que quise entender por dentro.
         </p>
 
-        <article className="lead" aria-labelledby="lead-title">
-          <Link href={`/proyectos/${lead.id}`} className="lead__shot" tabIndex={-1} aria-hidden="true">
-            <Image src={lead.image!} alt="" width={1280} height={800} sizes="(max-width: 860px) 92vw, 58vw" />
-          </Link>
-          <div className="lead__text">
+        <div className="work">
+          <article className="lead" aria-labelledby="lead-title">
+            <Link href={`/proyectos/${lead.id}`} className="shot" tabIndex={-1} aria-hidden="true">
+              <Image src={lead.image!} alt="" width={1280} height={800} sizes="(max-width: 860px) 92vw, 58vw" />
+            </Link>
             <h3 id="lead-title">
               <Link href={`/proyectos/${lead.id}`}>{lead.title}</Link>
             </h3>
@@ -71,13 +74,43 @@ export default function Home() {
               </a>
               .
             </p>
+          </article>
+          <div className="work__side">
+            {side.map((p) => (
+              <article key={p.id} aria-labelledby={`${p.id}-t`}>
+                <Link href={`/proyectos/${p.id}`} className="shot" tabIndex={-1} aria-hidden="true">
+                  <Image src={p.image!} alt="" width={1280} height={800} sizes="(max-width: 860px) 92vw, 34vw" />
+                </Link>
+                <h3 id={`${p.id}-t`}>
+                  <Link href={`/proyectos/${p.id}`}>{p.title}</Link>
+                </h3>
+                <p>{p.award ? `${p.description.split(":")[0]}. ${p.award}.` : p.description}</p>
+              </article>
+            ))}
           </div>
-        </article>
+        </div>
 
         <ProjectIndex list={rest} />
         <p className="block__more">
           <Link href="/proyectos">Ver los {projects.length} proyectos</Link>
         </p>
+      </section>
+
+      <section className="lab" aria-labelledby="grover">
+        <div className="lab__inner">
+          <div className="lab__text">
+            <h2 id="grover">Grover, en ocho barras</h2>
+            <p>
+              En AI After Hours conté cómo corrí mi primer algoritmo cuántico en un computador de IBM. Esta es la idea de
+              esa charla: buscar un estado entre ocho, haciendo que su probabilidad crezca.
+            </p>
+            <p>
+              El laboratorio completo, con esfera de Bloch y medición con ruido, está en{" "}
+              <Link href="/proyectos/laboratorio-grover">Laboratorio Grover</Link>.
+            </p>
+          </div>
+          <Grover />
+        </div>
       </section>
 
       <section className="block" aria-labelledby="trabajo">
@@ -87,7 +120,7 @@ export default function Home() {
 
       <section className="block" aria-labelledby="charlas">
         <h2 id="charlas">Charlas</h2>
-        <Talks />
+        <TalkGrid />
       </section>
 
       <section className="block" aria-labelledby="hackatones">
