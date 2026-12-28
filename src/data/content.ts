@@ -531,7 +531,7 @@ export const projects: Project[] = [
 export const about = {
   title: "Developer, speaker y muy curiosa.",
   paragraphs: [
-    "Soy software developer en Medellín. Trabajo en Paystand y en Urpe AI Lab, y construyo sitios y apps para negocios reales, casi siempre con FourG Solutions.",
+    "Soy desarrolladora de software en Medellín. Trabajo en Paystand y en Urpe AI Lab, y construyo sitios y apps para negocios reales, casi siempre con FourG Solutions.",
     "Empecé a programar a los 10 años haciendo animaciones en Roblox para mi canal de YouTube. Hoy me muevo entre frontend, APIs, IA y experiencias 3D, y estudio ciberseguridad y computación cuántica.",
     "Compito en hackatones. Perdí las primeras, seguí yendo y ahora las gano: gané Techcaribe Show 2026 con Vitalis y quedé de segunda en Monad Blitz con PokeMonad.",
   ],
@@ -585,7 +585,7 @@ export const interests = [
 export const toolbox = [
   { group: "Frontend", items: ["TypeScript", "React", "Next.js", "Tailwind", "GSAP", "Three.js"] },
   { group: "Backend y datos", items: ["Node.js", "Express", "Supabase", "Postgres", "Python"] },
-  { group: "IA", items: ["OpenAI", "Gemini", "LangChain", "YOLOv8", "MediaPipe", "Agentes de código"] },
+  { group: "IA", items: ["OpenAI", "Gemini", "LangChain", "YOLOv8", "MediaPipe", "agentes de código"] },
   { group: "Cuántica y web3", items: ["IBM Quantum", "Qiskit", "Solidity", "Monad"] },
   { group: "Herramientas", items: ["Git", "GitHub", "Vercel", "Chrome Extensions"] },
 ];
