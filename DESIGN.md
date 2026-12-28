@@ -1,7 +1,7 @@
 # Diseño del portafolio
 
-Este archivo manda sobre cualquier cambio visual. Si un agente de IA edita el sitio, que lo lea primero
-y que pase el linter de la skill `sin-estilo-ia` antes de terminar.
+Este archivo manda sobre cualquier cambio visual. Si un agente de IA edita el sitio, que lo lea primero,
+que siga la skill `.claude/skills/sin-estilo-ia` y que corra `npm run lint:ia` (debe dar 0) antes de terminar.
 
 ## Tema y escena
 - Quién lo ve: un reclutador, un cliente o alguien que la vio en una charla. Abre el link desde Instagram o

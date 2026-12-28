@@ -428,11 +428,11 @@ a:hover {
   list-style: none;
 }
 
-.shots > li:nth-child(4n + 1) {
+.shots > li:nth-child(3n + 1) {
   grid-column: 1 / -1;
 }
 
-.shots > li:nth-child(4n + 1) .shot img {
+.shots > li:nth-child(3n + 1) .shot img {
   aspect-ratio: 16 / 8;
   object-fit: cover;
   object-position: top;
@@ -689,7 +689,7 @@ main:not(:has(.band)) + .foot {
     font-size: 0.92rem;
   }
 
-  .shots > li:nth-child(4n + 1) .shot img {
+  .shots > li:nth-child(3n + 1) .shot img {
     aspect-ratio: auto;
   }
 }

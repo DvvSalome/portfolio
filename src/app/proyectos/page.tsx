@@ -40,7 +40,7 @@ export default function Proyectos() {
                       <span className="shot__title">{p.title}</span>
                     </Link>
                     <p>{p.description}</p>
-                    {projectState(p) && <p className="muted">{projectState(p)}</p>}
+                    {s.id !== "cliente" && projectState(p) && <p className="muted">{projectState(p)}</p>}
                   </li>
                 ))}
               </ul>
