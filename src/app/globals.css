@@ -1116,6 +1116,7 @@ main:not(:has(.band)) + .foot {
 
 .cover__name span {
   display: block;
+  text-shadow: 0 2px 28px rgb(31 29 41 / 0.35);
 }
 
 .cover__name span + span {
