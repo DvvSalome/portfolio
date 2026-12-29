@@ -1515,6 +1515,27 @@ main:not(:has(.band)) + .foot {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .wl__link {
+    grid-template-columns: 1fr;
+  }
+
+  .wl__img,
+  .wl__link:hover .wl__img {
+    position: static;
+    width: 100%;
+    opacity: 1;
+    transform: none;
+    margin-bottom: 8px;
+  }
+
+  .wl__link:hover .wl__name {
+    transform: none;
+  }
+
+  .blob {
+    width: 132px;
+  }
 }
 
 .band h2 a {
