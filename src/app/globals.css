@@ -1580,7 +1580,12 @@ main:not(:has(.band)) + .foot {
 }
 
 .top--cover ~ main .cover__caption {
-  top: 76px;
+  top: 50%;
+}
+
+.top--cover ~ main .cover__place,
+.top--cover ~ main .cover__role {
+  margin-top: clamp(104px, 17vh, 170px);
 }
 
 /* sticker del premio, pegado a la foto */
