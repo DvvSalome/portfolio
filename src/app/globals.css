@@ -1592,7 +1592,7 @@ main:not(:has(.band)) + .foot {
 .cover__sticker {
   position: absolute;
   z-index: 2;
-  top: 26%;
+  top: 38%;
   left: calc(50% + 23vw - 70px);
   display: grid;
   place-content: center;
