@@ -106,7 +106,7 @@ export default function Home() {
           ))}
         </ol>
         <p className="wins__also">
-          Perdí las primeras. También he competido en {joinEs(events)}.
+          También he competido en {joinEs(events)}.
         </p>
       </section>
 
