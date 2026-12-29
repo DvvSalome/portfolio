@@ -1789,6 +1789,11 @@ main:not(:has(.band)) + .foot {
     height: auto;
   }
 
+  .top--cover ~ main .cover__place,
+  .top--cover ~ main .cover__role {
+    margin-top: 22px;
+  }
+
   .cover__sticker {
     top: 16px;
     right: 16px;
