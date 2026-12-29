@@ -1041,8 +1041,9 @@ main:not(:has(.band)) + .foot {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 46vw) minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  min-height: min(92svh, 860px);
+  grid-template-rows: 1fr;
+  height: min(calc(100svh - 70px), 860px);
+  min-height: 560px;
   overflow: hidden;
   background: var(--grape);
   color: var(--snow);
@@ -1066,7 +1067,8 @@ main:not(:has(.band)) + .foot {
 .cover__place,
 .cover__role {
   grid-row: 1;
-  align-self: center;
+  align-self: start;
+  margin-top: clamp(40px, 12vh, 120px);
   z-index: 1;
   font-size: var(--step-1);
   line-height: 1.25;
@@ -1099,18 +1101,25 @@ main:not(:has(.band)) + .foot {
 }
 
 .cover__name {
-  grid-column: 1 / -1;
-  grid-row: 2;
+  position: absolute;
   z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 clamp(8px, 2vw, 28px) clamp(4px, 1vw, 14px);
-  font-size: clamp(3.6rem, 15.2vw, 15rem);
+  right: var(--gutter);
+  bottom: clamp(10px, 2vw, 28px);
+  left: var(--gutter);
+  font-size: clamp(3.4rem, 12vw, 11.5rem);
   font-weight: 800;
   font-stretch: 125%;
-  line-height: 0.8;
+  line-height: 0.82;
   letter-spacing: -0.045em;
   white-space: nowrap;
+}
+
+.cover__name span {
+  display: block;
+}
+
+.cover__name span + span {
+  text-align: right;
 }
 
 /* frase grande y botón redondo */
@@ -1453,7 +1462,8 @@ main:not(:has(.band)) + .foot {
 @media (max-width: 860px) {
   .cover {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto;
+    height: auto;
     min-height: 0;
   }
 
@@ -1465,17 +1475,18 @@ main:not(:has(.band)) + .foot {
   }
 
   .cover__name {
+    position: static;
+    grid-column: 1 / -1;
     grid-row: 1;
     align-self: end;
-    flex-direction: column;
-    font-size: clamp(3.4rem, 19vw, 7rem);
-    line-height: 0.82;
-    padding-left: var(--gutter);
+    padding: 0 var(--gutter) 12px;
+    font-size: clamp(3.4rem, 17vw, 7rem);
   }
 
   .cover__place,
   .cover__role {
     grid-row: 2;
+    align-self: center;
     margin: 22px 0 26px;
   }
 
