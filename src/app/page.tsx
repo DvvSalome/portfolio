@@ -1,99 +1,73 @@
 import Image from "next/image";
 import Link from "next/link";
+import hackaton from "@/assets/sobre-mi/hackaton-barranquilla.webp";
 import { ContactBand } from "@/components/blocks/ContactBand";
 import { Grover } from "@/components/blocks/Grover";
-import { Hackathons, Jobs, ProjectIndex, TalkGrid } from "@/components/blocks/Lists";
+import { Jobs, joinEs, TalkGrid } from "@/components/blocks/Lists";
 import { BookLine, OfferList } from "@/components/blocks/Mentoring";
 import { Pending } from "@/components/blocks/Pending";
-import { Photo } from "@/components/blocks/Photo";
-import { hero, links, mentoring, projects } from "@/data/content";
+import { WorkList } from "@/components/blocks/WorkList";
+import { awards, events, hero, mentoring, projects } from "@/data/content";
 
-const byId = (id: string) => projects.find((p) => p.id === id)!;
-const lead = byId("certitradicion");
-const side = [byId("fourg-inmersivo"), byId("pokemonad")];
-const rest = projects.filter((p) => p.featured && p.id !== lead.id && !side.includes(p));
+const pick = ["certitradicion", "gestiones-electricas", "fourg-inmersivo", "pokemonad", "pokeworld-flight", "laboratorio-grover", "innova-social"];
+const shown = pick.map((id) => projects.find((p) => p.id === id)!).filter(Boolean);
 const live = projects.filter((p) => p.status === "produccion").length;
 
 export default function Home() {
   return (
     <main id="contenido">
-      <section className="hero" aria-labelledby="nombre">
-        <h1 className="hero__name" id="nombre">
-          Salome
+      <section className="cover" aria-labelledby="nombre">
+        <div className="cover__photo">
+          <Image
+            src={hackaton}
+            alt="Salome con su portátil en la hackatón Build with AI de Barranquilla, rodeada de otros participantes."
+            priority
+            placeholder="blur"
+            sizes="(max-width: 860px) 100vw, 46vw"
+          />
+        </div>
+        <p className="cover__place">
+          Medellín,
           <br />
-          Arboleda
+          Colombia
+        </p>
+        <p className="cover__role">
+          Desarrolladora de software
+          <br />y speaker
+        </p>
+        <p className="cover__caption">{hero.photoCaption}</p>
+        <h1 className="cover__name" id="nombre">
+          <span>Salome</span> <span>Arboleda</span>
         </h1>
-        <div className="hero__body">
-          <div className="hero__text prose">
-            <p className="hero__intro">{hero.intro}</p>
-            <p>
-              Ahora trabajo en {hero.now[0]!.org} <Pending what={hero.now[0]!.pending} /> y en {hero.now[1]!.org}.{" "}
-              {hero.origin}
-            </p>
-            <p>
-              Para trabajo o charlas, escríbeme por{" "}
-              <a href={links.instagram} target="_blank" rel="noopener">
-                Instagram
-              </a>{" "}
-              o{" "}
-              <a href={links.linkedin} target="_blank" rel="noopener">
-                LinkedIn
-              </a>
-              . Mi código está en{" "}
-              <a href={links.github} target="_blank" rel="noopener">
-                GitHub
-              </a>
-              .
-            </p>
-          </div>
-          <div className="hero__photo">
-            <Photo priority sizes="(max-width: 860px) 92vw, 44vw" />
-          </div>
+      </section>
+
+      <section className="intro" aria-label="Quién soy">
+        <p className="intro__big">
+          Hago sitios y apps que hoy usan negocios reales, gano hackatones y explico computación cuántica en tarima.
+        </p>
+        <div className="intro__side">
+          <p>
+            Ahora trabajo en {hero.now[0]!.org} <Pending what={hero.now[0]!.pending} /> y en {hero.now[1]!.org}.{" "}
+            {hero.origin}
+          </p>
+          <Link href="/sobre-mi" className="blob blob--ink">
+            Sobre mí
+          </Link>
         </div>
       </section>
 
       <section className="block" aria-labelledby="proyectos">
-        <h2 id="proyectos">Proyectos</h2>
-        <p className="block__lede">
-          Tengo {projects.length} publicados. {live} están en producción con clientes; los demás salieron de hackatones y de
-          cosas que quise entender por dentro.
-        </p>
-
-        <div className="work">
-          <article className="lead" aria-labelledby="lead-title">
-            <Link href={`/proyectos/${lead.id}`} className="shot" tabIndex={-1} aria-hidden="true">
-              <Image src={lead.image!} alt="" width={1280} height={800} sizes="(max-width: 860px) 92vw, 58vw" />
-            </Link>
-            <h3 id="lead-title">
-              <Link href={`/proyectos/${lead.id}`}>{lead.title}</Link>
-            </h3>
-            <p>{lead.description}</p>
-            <p className="muted">
-              {lead.context}, {lead.year}. En producción en{" "}
-              <a href={lead.links.demo} target="_blank" rel="noopener">
-                certitradicion.com
-              </a>
-              .
-            </p>
-          </article>
-          <div className="work__side">
-            {side.map((p) => (
-              <article key={p.id} aria-labelledby={`${p.id}-t`}>
-                <Link href={`/proyectos/${p.id}`} className="shot" tabIndex={-1} aria-hidden="true">
-                  <Image src={p.image!} alt="" width={1280} height={800} sizes="(max-width: 860px) 92vw, 34vw" />
-                </Link>
-                <h3 id={`${p.id}-t`}>
-                  <Link href={`/proyectos/${p.id}`}>{p.title}</Link>
-                </h3>
-                <p>{p.award ? `${p.description.split(":")[0]}. ${p.award}.` : p.description}</p>
-              </article>
-            ))}
-          </div>
+        <div className="block__top">
+          <h2 id="proyectos">Proyectos</h2>
+          <p className="block__count">
+            {projects.length} publicados, {live} en producción con clientes
+          </p>
         </div>
-
-        <ProjectIndex list={rest} />
+        <WorkList list={shown} />
         <p className="block__more">
-          <Link href="/proyectos">Ver los {projects.length} proyectos</Link>
+          <Link href="/proyectos" className="blob blob--line">
+            Ver los {projects.length}
+          </Link>
         </p>
       </section>
 
@@ -114,17 +88,41 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block mentor" aria-labelledby="mentorias">
-        <div className="mentor__head">
-          <h2 id="mentorias">Mentorías</h2>
-          <p className="block__lede">{mentoring.lede}</p>
-        </div>
-        <div className="mentor__body">
-          <OfferList />
-          <BookLine />
-          <p className="block__more">
-            <Link href="/mentorias">Temas y cómo funciona</Link>
-          </p>
+      <section className="wins" aria-labelledby="hackatones">
+        <h2 id="hackatones">Hackatones</h2>
+        <ol className="wins__list">
+          {awards.map((a, i) => (
+            <li key={a.title}>
+              <span className="wins__place" aria-hidden="true">
+                {i + 1}.º
+              </span>
+              <p>
+                <a href={a.href} target="_blank" rel="noopener">
+                  {a.title}
+                </a>
+                , {a.text}.
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="wins__also">
+          Perdí las primeras. También he competido en {joinEs(events)}.
+        </p>
+      </section>
+
+      <section className="mentor mentor--color" aria-labelledby="mentorias">
+        <div className="mentor__wrap">
+          <div className="mentor__head">
+            <h2 id="mentorias">Mentorías</h2>
+            <p className="block__lede">{mentoring.lede}</p>
+            <p className="block__more">
+              <Link href="/mentorias">Temas y cómo funciona</Link>
+            </p>
+          </div>
+          <div className="mentor__body">
+            <OfferList />
+            <BookLine />
+          </div>
         </div>
       </section>
 
@@ -136,11 +134,6 @@ export default function Home() {
       <section className="block" aria-labelledby="charlas">
         <h2 id="charlas">Charlas</h2>
         <TalkGrid />
-      </section>
-
-      <section className="block" aria-labelledby="hackatones">
-        <h2 id="hackatones">Hackatones</h2>
-        <Hackathons />
       </section>
 
       <ContactBand />
