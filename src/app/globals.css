@@ -1696,11 +1696,12 @@ main:not(:has(.band)) + .foot {
 .wins__place {
   display: inline-grid;
   place-items: center;
-  width: 1.55em;
+  width: 2em;
   aspect-ratio: 1;
-  border: 0.06em solid currentcolor;
+  padding-left: 0.08em;
+  border: 0.05em solid currentcolor;
   border-radius: 50%;
-  font-size: clamp(4rem, 9vw, 7.5rem);
+  font-size: clamp(3.4rem, 7vw, 6rem);
   line-height: 1;
   transform: rotate(-8deg);
 }
@@ -1801,6 +1802,6 @@ main:not(:has(.band)) + .foot {
   }
 
   .wins__place {
-    font-size: 4rem;
+    font-size: 3.4rem;
   }
 }
