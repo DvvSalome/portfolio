@@ -9,7 +9,7 @@ export function SiteNav() {
   const path = usePathname();
   const items = menuLinks.filter((l) => l.href !== "/");
   return (
-    <header className="top">
+    <header className={path === "/" ? "top top--cover" : "top"}>
       <Link href="/" className="top__name">
         {site.name}
       </Link>

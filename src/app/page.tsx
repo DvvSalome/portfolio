@@ -36,8 +36,16 @@ export default function Home() {
           <br />y speaker
         </p>
         <p className="cover__caption">{hero.photoCaption}</p>
+        <p className="cover__sticker">
+          <span>1.º</span> en Techcaribe Show 2026
+        </p>
         <h1 className="cover__name" id="nombre">
-          <span>Salome</span> <span>Arboleda</span>
+          <span className="cover__line">
+            <span>Salome</span>
+          </span>{" "}
+          <span className="cover__line">
+            <span>Arboleda</span>
+          </span>
         </h1>
       </section>
 
