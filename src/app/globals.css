@@ -1810,3 +1810,413 @@ main:not(:has(.band)) + .foot {
     font-size: 3.4rem;
   }
 }
+
+/* =========================================================
+   v6: dirección de la referencia que mandó Salome (el
+   portafolio de Alonso Ita en TikTok): retrato en blanco y
+   negro que se funde en color, títulos condensados en
+   mayúscula, carrusel de mejores trabajos, servicios que se
+   despliegan, pasos grandes y un cierre que pregunta.
+   Hecho con lo de ella: su foto, su morado y su amarillo.
+   ========================================================= */
+:root {
+  /* slop-lint-ignore purple-token sombra del mismo morado medido en la foto, para los paneles cerrados */
+  --grape-deep: #4a3170;
+}
+
+.display {
+  font-size: clamp(3rem, 8.5vw, 7.5rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+/* portada: la foto en blanco y negro que se funde en el morado */
+.cover--duo .cover__photo {
+  position: relative;
+}
+
+.cover--duo .cover__photo img {
+  filter: grayscale(1) contrast(1.12);
+}
+
+.cover--duo .cover__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grape);
+  mix-blend-mode: multiply;
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.cover--duo .cover__name {
+  font-size: clamp(4.4rem, 17vw, 17rem);
+  font-stretch: 62%;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* mejores proyectos: franja oscura con carrusel */
+.reel {
+  margin-top: clamp(80px, 11vw, 140px);
+  padding: clamp(56px, 8vw, 104px) 0;
+  background: var(--ink);
+  color: var(--snow);
+}
+
+.reel__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+.reel__top p {
+  max-width: 34ch;
+  color: #c9c6d6;
+}
+
+.reel a {
+  text-decoration-color: var(--marker);
+}
+
+.reel a:hover {
+  background: none;
+  color: var(--marker);
+}
+
+.carousel {
+  margin-top: 40px;
+}
+
+.carousel__track {
+  display: grid;
+  grid-auto-columns: min(560px, 82vw);
+  grid-auto-flow: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0 var(--gutter) 8px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__card {
+  scroll-snap-align: start;
+}
+
+.carousel__link {
+  display: grid;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.carousel__shot {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #2c2a38;
+}
+
+.carousel__shot img {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.carousel__name {
+  margin-top: 8px;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.carousel__link:hover .carousel__name {
+  color: var(--marker);
+}
+
+.carousel__meta {
+  max-width: 46ch;
+  color: #c9c6d6;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.carousel__meta strong {
+  color: var(--snow);
+  font-weight: 600;
+}
+
+.carousel__nav {
+  display: flex;
+  gap: 12px;
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  margin: 28px auto 0;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+.carousel__nav button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  aspect-ratio: 1;
+  border: 2px solid var(--snow);
+  border-radius: 50%;
+  background: none;
+  color: var(--snow);
+  font: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.carousel__nav button:hover {
+  background: var(--marker);
+  border-color: var(--marker);
+  color: var(--ink);
+}
+
+.carousel__nav button:focus-visible,
+.carousel__link:focus-visible {
+  outline: 3px solid var(--marker);
+  outline-offset: 4px;
+}
+
+/* mentorías: paneles que se despliegan */
+.mentor__wrap--stack {
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+
+.mentor__wrap--stack .mentor__head {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 20px 48px;
+  align-items: end;
+}
+
+.mentor--color .display {
+  font-size: clamp(3.4rem, 9vw, 8rem);
+}
+
+.panels {
+  display: flex;
+  gap: 12px;
+  height: 400px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 78px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--grape-deep);
+  transition:
+    flex-grow 0.55s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.panel.is-open {
+  flex-grow: 4.2;
+  background: var(--marker);
+  color: var(--ink);
+}
+
+.panel__head {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.panel__name {
+  font-size: 1.9rem;
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.panel.is-open .panel__head {
+  flex: 0;
+  align-items: flex-start;
+  padding: 26px 28px 0;
+}
+
+.panel.is-open .panel__name {
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  white-space: normal;
+  writing-mode: horizontal-tb;
+  transform: none;
+}
+
+.panel__body {
+  display: grid;
+  gap: 8px;
+  align-content: end;
+  flex: 1;
+  padding: 0 28px 28px;
+}
+
+.panel__price {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 1;
+}
+
+.panel__len {
+  font-weight: 600;
+}
+
+.panel__text {
+  max-width: 42ch;
+}
+
+.panel :focus-visible {
+  outline: 3px solid var(--snow);
+  outline-offset: -6px;
+}
+
+.mentor--color .book {
+  margin-top: 0;
+}
+
+/* cómo funciona: pasos reales, con su número grande */
+.howto {
+  max-width: var(--max);
+  margin: clamp(80px, 11vw, 140px) auto 0;
+  padding: 0 var(--gutter);
+}
+
+.howto__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto__list li {
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.howto__n {
+  display: block;
+  color: var(--grape);
+  font-size: clamp(5rem, 10vw, 8.5rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.9;
+}
+
+.howto__list p {
+  max-width: 30ch;
+  margin-top: 10px;
+  font-size: var(--step-1);
+  line-height: 1.35;
+}
+
+/* cierre: la pregunta grande */
+.ask {
+  max-width: var(--max);
+  margin: clamp(96px, 12vw, 160px) auto 0;
+  padding: 0 var(--gutter) clamp(72px, 9vw, 120px);
+}
+
+.ask .display {
+  font-size: clamp(3.4rem, 10vw, 9rem);
+}
+
+.ask .display span {
+  display: block;
+  color: var(--grape);
+}
+
+.ask > p {
+  max-width: 38ch;
+  margin-top: 24px;
+  font-size: var(--step-1);
+}
+
+.ask__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  margin-top: 36px;
+}
+
+@media (max-width: 860px) {
+  .mentor__wrap--stack .mentor__head,
+  .howto__list {
+    grid-template-columns: 1fr;
+  }
+
+  .panels {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .panel,
+  .panel.is-open {
+    flex: none;
+    min-width: 0;
+  }
+
+  .panel__head,
+  .panel.is-open .panel__head {
+    flex: none;
+    padding: 18px 20px;
+  }
+
+  .panel__name,
+  .panel.is-open .panel__name {
+    font-size: 1.8rem;
+    white-space: normal;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .panel__body {
+    padding: 0 20px 22px;
+  }
+}

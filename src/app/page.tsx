@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import hackaton from "@/assets/sobre-mi/hackaton-barranquilla.webp";
-import { ContactBand } from "@/components/blocks/ContactBand";
 import { Grover } from "@/components/blocks/Grover";
 import { Jobs, joinEs, TalkGrid } from "@/components/blocks/Lists";
-import { BookLine, OfferList } from "@/components/blocks/Mentoring";
+import { BookLine } from "@/components/blocks/Mentoring";
 import { Pending } from "@/components/blocks/Pending";
-import { WorkList } from "@/components/blocks/WorkList";
-import { awards, events, hero, mentoring, projects } from "@/data/content";
+import { MentorPanels } from "@/components/blocks/MentorPanels";
+import { ProjectCarousel } from "@/components/blocks/ProjectCarousel";
+import { awards, events, hero, links, mentoring, projects } from "@/data/content";
 
 const pick = ["certitradicion", "gestiones-electricas", "fourg-inmersivo", "pokemonad", "pokeworld-flight", "laboratorio-grover", "innova-social"];
 const shown = pick.map((id) => projects.find((p) => p.id === id)!).filter(Boolean);
@@ -16,7 +16,7 @@ const live = projects.filter((p) => p.status === "produccion").length;
 export default function Home() {
   return (
     <main id="contenido">
-      <section className="cover" aria-labelledby="nombre">
+      <section className="cover cover--duo" aria-labelledby="nombre">
         <div className="cover__photo">
           <Image
             src={hackaton}
@@ -32,8 +32,9 @@ export default function Home() {
           Colombia
         </p>
         <p className="cover__role">
-          Desarrolladora de software
-          <br />y speaker
+          Desarrolladora de software,
+          <br />
+          speaker y mentora
         </p>
         <p className="cover__caption">{hero.photoCaption}</p>
         <p className="cover__sticker">
@@ -64,19 +65,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block" aria-labelledby="proyectos">
-        <div className="block__top">
-          <h2 id="proyectos">Proyectos</h2>
-          <p className="block__count">
-            {projects.length} publicados, {live} en producción con clientes
+      <section className="reel" aria-labelledby="proyectos">
+        <div className="reel__top">
+          <h2 id="proyectos" className="display">
+            Mejores proyectos
+          </h2>
+          <p>
+            {projects.length} publicados, {live} en producción con clientes.{" "}
+            <Link href="/proyectos">Ver los {projects.length}</Link>
           </p>
         </div>
-        <WorkList list={shown} />
-        <p className="block__more">
-          <Link href="/proyectos" className="blob blob--line">
-            Ver los {projects.length}
-          </Link>
-        </p>
+        <ProjectCarousel list={shown} />
       </section>
 
       <section className="lab" aria-labelledby="grover">
@@ -97,7 +96,9 @@ export default function Home() {
       </section>
 
       <section className="wins" aria-labelledby="hackatones">
-        <h2 id="hackatones">Hackatones</h2>
+        <h2 id="hackatones" className="display">
+          Hackatones
+        </h2>
         <ol className="wins__list">
           {awards.map((a, i) => (
             <li key={a.title}>
@@ -113,25 +114,36 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <p className="wins__also">
-          También he competido en {joinEs(events)}.
-        </p>
+        <p className="wins__also">También he competido en {joinEs(events)}.</p>
       </section>
 
       <section className="mentor mentor--color" aria-labelledby="mentorias">
-        <div className="mentor__wrap">
+        <div className="mentor__wrap mentor__wrap--stack">
           <div className="mentor__head">
-            <h2 id="mentorias">Mentorías</h2>
+            <h2 id="mentorias" className="display">
+              Mentorías
+            </h2>
             <p className="block__lede">{mentoring.lede}</p>
-            <p className="block__more">
-              <Link href="/mentorias">Temas y cómo funciona</Link>
-            </p>
           </div>
-          <div className="mentor__body">
-            <OfferList />
-            <BookLine />
-          </div>
+          <MentorPanels />
+          <BookLine />
         </div>
+      </section>
+
+      <section className="howto" aria-labelledby="como">
+        <h2 id="como" className="display">
+          Cómo funciona
+        </h2>
+        <ol className="howto__list">
+          {mentoring.steps.map((s, i) => (
+            <li key={s}>
+              <span className="howto__n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <p>{s}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="block" aria-labelledby="trabajo">
@@ -144,7 +156,23 @@ export default function Home() {
         <TalkGrid />
       </section>
 
-      <ContactBand />
+      <section className="ask" aria-labelledby="hablamos">
+        <h2 id="hablamos" className="display">
+          ¿Hablamos de tu <span>próximo proyecto?</span>
+        </h2>
+        <p>Una web, una charla, una mentoría o un puesto. Respondo más rápido por Instagram.</p>
+        <p className="ask__actions">
+          <a className="blob blob--yellow" href={links.instagram} target="_blank" rel="noopener">
+            Escríbeme a @dvvsalom3
+          </a>
+          <a href={links.linkedin} target="_blank" rel="noopener">
+            LinkedIn
+          </a>
+          <a href={links.github} target="_blank" rel="noopener">
+            GitHub
+          </a>
+        </p>
+      </section>
     </main>
   );
 }
