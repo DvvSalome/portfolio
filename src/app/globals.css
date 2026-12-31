@@ -2244,3 +2244,386 @@ main .ask h2.display {
 .panel__body[hidden] {
   display: none;
 }
+
+/* =========================================================
+   v7: ideas del segundo video que mandó Salome (portafolio
+   de Ángel Luis Martínez): menú en dos pastillas flotantes,
+   una captura que crece al bajar, nombres reales en un plano
+   inclinado con cifras, y el nombre gigante en el pie.
+   ========================================================= */
+
+/* menú en pastillas, fijo arriba al centro */
+.top {
+  align-items: center;
+  min-height: 44px;
+}
+
+.top__name {
+  position: relative;
+  z-index: 1;
+}
+
+.pill {
+  position: fixed;
+  z-index: 40;
+  top: 16px;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  transform: translateX(-50%);
+}
+
+.pill__menu,
+.pill__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pill__menu {
+  min-width: 92px;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--snow);
+}
+
+.pill__go {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+.pill__go:hover {
+  background: var(--snow);
+}
+
+.pill__menu:focus-visible,
+.pill__go:focus-visible {
+  outline: 3px solid var(--grape);
+  outline-offset: 3px;
+}
+
+.pill__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(360px, calc(100vw - 2 * var(--gutter)));
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--snow);
+}
+
+.pill__panel[hidden] {
+  display: none;
+}
+
+.pill__panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill__panel a {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pill__panel a:hover,
+.pill__panel a:focus-visible {
+  background: #2e2b3c;
+  outline: none;
+}
+
+.pill__label {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pill__panel a[aria-current="page"] .pill__label {
+  color: var(--marker);
+}
+
+.pill__hint {
+  color: #c9c6d6;
+  font-size: 0.88rem;
+}
+
+/* captura que crece al bajar */
+.zoom {
+  margin-top: clamp(72px, 10vw, 128px);
+}
+
+.zoom__stick {
+  display: grid;
+  gap: 16px;
+  padding: 0 var(--gutter);
+}
+
+.zoom__frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ink);
+}
+
+.zoom__frame img {
+  object-fit: cover;
+  object-position: top left;
+}
+
+.zoom__word {
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.zoom__word--r {
+  color: var(--grape);
+  text-align: right;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+    .zoom {
+      height: 230vh;
+      view-timeline: --zoom block;
+    }
+
+    .zoom__stick {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 2vw, 32px);
+      height: 100svh;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .zoom__frame {
+      flex: none;
+      width: 22vw;
+      aspect-ratio: auto;
+      height: 30vh;
+      animation: zoom-grow linear both;
+      animation-timeline: --zoom;
+      animation-range: contain 0% contain 75%;
+    }
+
+    .zoom__word {
+      flex: none;
+      white-space: nowrap;
+      animation: zoom-push linear both;
+      animation-timeline: --zoom;
+      animation-range: contain 0% contain 55%;
+    }
+
+    .zoom__word--r {
+      --dir: 1;
+    }
+
+    .zoom__word--l {
+      --dir: -1;
+    }
+
+    @keyframes zoom-grow {
+      to {
+        width: 100vw;
+        height: 100svh;
+        border-radius: 0;
+      }
+    }
+
+    @keyframes zoom-push {
+      to {
+        opacity: 0;
+        translate: calc(var(--dir) * 30vw) 0;
+      }
+    }
+  }
+}
+
+/* dónde he estado: nombres reales en un plano inclinado */
+.been {
+  max-width: var(--max);
+  margin: clamp(96px, 12vw, 160px) auto 0;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+}
+
+.been__names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 30px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  transform: perspective(900px) rotateX(18deg) rotateZ(-4deg);
+  transform-origin: 50% 100%;
+}
+
+.been__n {
+  line-height: 1;
+}
+
+.been__n--0 {
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  text-transform: uppercase;
+}
+
+.been__n--1 {
+  color: var(--ink-2);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.been__n--2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+}
+
+.been__n--3 {
+  color: var(--grape);
+  font-size: clamp(1.4rem, 2.8vw, 2.3rem);
+  font-weight: 600;
+  font-stretch: 88%;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .been__names {
+      animation: been-flat linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+
+    @keyframes been-flat {
+      to {
+        transform: perspective(900px) rotateX(0) rotateZ(0);
+      }
+    }
+  }
+}
+
+.been__nums {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 56px 0 0;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.been__nums div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+.been__nums dd {
+  margin: 0;
+  font-size: clamp(3.4rem, 7vw, 6rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.9;
+}
+
+.been__nums dt {
+  color: var(--ink-2);
+}
+
+/* pie: el nombre gigante */
+.foot {
+  display: block;
+  max-width: none;
+  margin-top: clamp(64px, 8vw, 110px);
+  padding: clamp(40px, 6vw, 72px) var(--gutter) 32px;
+  background: var(--ink);
+  color: #c9c6d6;
+}
+
+main:not(:has(.band)) + .foot {
+  margin-top: clamp(64px, 8vw, 110px);
+}
+
+.foot__mark {
+  margin: 0 0 clamp(20px, 3vw, 36px);
+  color: var(--snow);
+  font-size: clamp(5rem, 23vw, 22rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.foot__mark span {
+  color: var(--marker);
+}
+
+.foot__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 28px;
+}
+
+.foot a {
+  color: var(--snow);
+  text-decoration-color: var(--marker);
+}
+
+.foot a:hover {
+  background: none;
+  color: var(--marker);
+}
+
+@media (max-width: 860px) {
+  .top__name {
+    font-size: 0.95rem;
+  }
+
+  .pill {
+    top: auto;
+    bottom: 16px;
+  }
+
+  .pill__panel {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+
+  .been__nums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .foot__mark {
+    font-size: 25vw;
+  }
+}

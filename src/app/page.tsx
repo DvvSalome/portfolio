@@ -7,11 +7,29 @@ import { BookLine } from "@/components/blocks/Mentoring";
 import { Pending } from "@/components/blocks/Pending";
 import { MentorPanels } from "@/components/blocks/MentorPanels";
 import { ProjectCarousel } from "@/components/blocks/ProjectCarousel";
-import { awards, events, hero, links, mentoring, projects } from "@/data/content";
+import { ZoomShot } from "@/components/blocks/ZoomShot";
+import { awards, events, hero, links, mentoring, projects, talkList } from "@/data/content";
 
 const pick = ["certitradicion", "gestiones-electricas", "fourg-inmersivo", "pokemonad", "pokeworld-flight", "laboratorio-grover", "innova-social"];
 const shown = pick.map((id) => projects.find((p) => p.id === id)!).filter(Boolean);
 const live = projects.filter((p) => p.status === "produccion").length;
+/** Nombres reales, todos salen de content.ts: trabajo, clientes, hackatones y eventos donde habló. */
+const been = [
+  "Paystand",
+  "Techcaribe Show",
+  "Urpe AI Lab",
+  "Certitradición",
+  "Monad Blitz",
+  "DevFest Cartagena",
+  "Gestiones Eléctricas",
+  "Build with AI",
+  "Visible Builders",
+  "FourG Solutions",
+  "Students For Liberty",
+  "Innova Social 5.0",
+  "Generative UI Hackathon",
+  "Caribeconf",
+];
 
 export default function Home() {
   return (
@@ -65,6 +83,13 @@ export default function Home() {
         </div>
       </section>
 
+      <ZoomShot
+        src="/proyectos/gestiones-electricas.webp"
+        alt="Inicio del sitio de Gestiones Eléctricas, una firma de ingeniería eléctrica, hecho por Salome."
+        left="Del código"
+        right="a producción"
+      />
+
       <section className="reel" aria-labelledby="proyectos">
         <div className="reel__top">
           <h2 id="proyectos" className="display">
@@ -115,6 +140,37 @@ export default function Home() {
           ))}
         </ol>
         <p className="wins__also">También he competido en {joinEs(events)}.</p>
+      </section>
+
+      <section className="been" aria-labelledby="estado">
+        <h2 id="estado" className="display">
+          Dónde he estado
+        </h2>
+        <ul className="been__names" aria-label="Empresas, clientes, hackatones y eventos">
+          {been.map((n, i) => (
+            <li key={n} className={`been__n been__n--${i % 4}`}>
+              {n}
+            </li>
+          ))}
+        </ul>
+        <dl className="been__nums">
+          <div>
+            <dt>proyectos publicados</dt>
+            <dd>{projects.length}</dd>
+          </div>
+          <div>
+            <dt>en producción con clientes</dt>
+            <dd>{live}</dd>
+          </div>
+          <div>
+            <dt>podios en hackatones</dt>
+            <dd>{awards.length}</dd>
+          </div>
+          <div>
+            <dt>charlas en 2026</dt>
+            <dd>{talkList.length}</dd>
+          </div>
+        </dl>
       </section>
 
       <section className="mentor mentor--color" aria-labelledby="mentorias">
