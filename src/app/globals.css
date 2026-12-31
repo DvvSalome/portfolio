@@ -2293,6 +2293,7 @@ main .ask h2.display {
   min-width: 92px;
   justify-content: center;
   background: var(--ink);
+  box-shadow: 0 0 0 1px #4a4659;
   color: var(--snow);
 }
 
