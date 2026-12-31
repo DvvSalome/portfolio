@@ -1904,10 +1904,11 @@ main:not(:has(.band)) + .foot {
   grid-auto-flow: column;
   gap: 24px;
   margin: 0;
-  padding: 0 var(--gutter) 8px;
+  --edge: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  padding: 0 var(--edge) 8px;
   overflow-x: auto;
   list-style: none;
-  scroll-padding-inline: var(--gutter);
+  scroll-padding-inline: var(--edge);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -2219,4 +2220,26 @@ main:not(:has(.band)) + .foot {
   .panel__body {
     padding: 0 20px 22px;
   }
+}
+
+/* títulos grandes: ganan sobre los estilos de sección anteriores */
+main h2.display {
+  font-size: clamp(3rem, 8.5vw, 7.5rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+main .mentor--color h2.display {
+  font-size: clamp(3.4rem, 9vw, 8rem);
+}
+
+main .ask h2.display {
+  font-size: clamp(3.4rem, 10vw, 9rem);
+}
+
+.panel__body[hidden] {
+  display: none;
 }

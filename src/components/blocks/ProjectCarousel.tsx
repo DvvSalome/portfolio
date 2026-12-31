@@ -27,7 +27,7 @@ export function ProjectCarousel({ list }: { list: Project[] }) {
               </span>
               <span className="carousel__name">{p.title}</span>
               <span className="carousel__meta">
-                {p.description.split(":")[0]}. <strong>{projectState(p)}</strong>
+                {p.description.split(":")[0]!.replace(/\.$/, "")}. <strong>{projectState(p)}</strong>
               </span>
             </Link>
           </li>
