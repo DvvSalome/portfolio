@@ -2238,6 +2238,7 @@ main .mentor--color h2.display {
 
 main .ask h2.display {
   font-size: clamp(3.4rem, 10vw, 9rem);
+  line-height: 0.95;
 }
 
 .panel__body[hidden] {
