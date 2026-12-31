@@ -2639,4 +2639,8 @@ main:has(.ask) + .foot {
   .foot__mark {
     font-size: 17.5vw;
   }
+
+  .foot {
+    padding-bottom: 96px;
+  }
 }
